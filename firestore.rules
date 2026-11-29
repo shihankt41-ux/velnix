@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Everything a person owns: only that signed-in person can read or write it.
+    match /users/{uid}/d/{docId} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Name and photo, shown to a linked partner.
+    match /profiles/{uid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Couples (linking two accounts).
+    match /couples/{cid} {
+      allow get: if request.auth != null;
+      allow create: if request.auth != null
+                    && request.resource.data.members.keys().hasOnly([request.auth.uid]);
+      allow update: if request.auth != null
+                    && (resource.data.members.keys().hasAny([request.auth.uid])
+                        || resource.data.members.size() < 2);
+      allow delete: if request.auth != null
+                    && resource.data.members.keys().hasAny([request.auth.uid]);
+
+      match /shares/{uid} {
+        allow read: if request.auth != null
+                    && get(/databases/$(database)/documents/couples/$(cid)).data.members.keys().hasAny([request.auth.uid]);
+        allow write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+
+    // Partner invites (the key is a hash of an email address, or a short code).
+    match /invites/{key} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
