@@ -4,14 +4,16 @@ Money, daily routine and study in one calm place. A static website: every person
 
 ## How it works
 
-- `index.html` is the whole app. `site.js` is the sign-in page and the connection to Firebase (Google sign-in, phone code sign-in, Firestore for data).
+- `index.html` is the whole app. `site.js` is the sign-in page and the connection to Firebase (Google sign-in, email and password, optional phone codes, Firestore for data).
 - Each signed-in person's data lives under `users/<their id>/` and the rules in `firestore.rules` let only that person read or write it.
 - `site-config.js` holds your Firebase settings. Until they are filled in, the site opens in "this device only" mode.
 
-## Switch on sign-in (about 10 minutes, free)
+## Switch on sign-in (about 10 minutes, completely free)
+
+Everything below works on Firebase's free Spark plan. No card is needed.
 
 1. Go to https://console.firebase.google.com and create a project (Analytics is not needed).
-2. **Build > Authentication > Get started > Sign-in method.** Switch on **Google**. Pick a support email and save.
+2. **Build > Authentication > Get started > Sign-in method.** Switch on **Google** (pick a support email and save) and **Email/Password** (leave "Email link" off).
 3. **Authentication > Settings > Authorized domains.** Add `shihankt41-ux.github.io` (your GitHub Pages address, without `https://` or any path).
 4. **Build > Firestore Database > Create database.** Choose a location near you (for India, `asia-south1`), start in production mode.
 5. **Firestore > Rules.** Replace everything with the contents of `firestore.rules` and press **Publish**.
@@ -20,7 +22,7 @@ Money, daily routine and study in one calm place. A static website: every person
 
 The values in `site-config.js` are public by design. Your data is protected by sign-in and the rules in step 5, not by hiding the keys.
 
-## Phone number sign-in (optional)
+## Phone number sign-in (optional, not free)
 
 Firebase only sends text messages on its pay-as-you-go (Blaze) plan, billed per message, so a billing account is required. When you want it:
 
