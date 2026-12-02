@@ -710,7 +710,9 @@ html.kbd .sheet-b{padding-bottom:calc(24px + 48vh);scroll-padding-top:12px}
 @media (max-width:859px){.cols.money .goals{order:-1}}
 .hr{grid-template-columns:70px minmax(0,1fr) auto auto;align-items:center}
 .hr .x{width:34px;height:34px}
-.hist-top .btn{margin-left:auto}
+.hist-top .btn{margin-left:auto;flex:none}
+.hist-top>div{min-width:0}
+.hist-top>div b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .p-empty{margin-top:14px;border:1px solid var(--soft);background:var(--surface-2);border-radius:16px;padding:24px 18px;display:grid;justify-items:center;gap:10px;text-align:center}
 .p-empty .hico.lg{width:52px;height:52px;border-radius:16px}
 .drop.big{margin-top:0;padding:40px 18px;border-width:2px}
@@ -2390,6 +2392,48 @@ html.lt *,html.lt *::before,html.lt *::after{transition:background-color .5s eas
 .onb-card:focus{outline:none}
 @media (prefers-reduced-motion:reduce){.onb-spot,.onb-card,.onb-dots i{transition:none;animation:none}}
 /*]ONB*/
+
+/* ---------- calm controls (v35): lighter, smaller, quieter buttons. Colours, shapes and layout are unchanged ---------- */
+html:root[data-skin] .btn{padding:9px 16px;font-size:.92rem;font-weight:600;box-shadow:none}
+html:root[data-skin] .btn:hover{transform:none;filter:brightness(1.05)}
+html:root[data-skin] .btn.sm{padding:6px 12px;font-size:.84rem}
+html:root[data-skin] .btn.ghost{box-shadow:none;border:1px solid var(--soft)}
+html:root[data-skin] .row>.in.grow+.btn{align-self:stretch;padding-top:0;padding-bottom:0}
+html:root[data-skin] .btn.onband,html:root[data-skin] .btn.onband.ghost{box-shadow:none}
+html:root[data-skin] .chipx{padding:6px 12px;font-size:.8rem;font-weight:600;box-shadow:none;border:1px solid var(--soft)}
+html:root[data-skin] .chipx.ico{width:34px;height:34px;padding:0}
+html:root[data-skin] .chipx.cust{padding:6px 12px 6px 10px}
+html:root[data-skin] .sheet .chip{padding:5px 12px;font-size:.84rem;font-weight:500}
+html:root[data-skin] .sheet .chip.on{font-weight:600}
+html:root[data-skin] .va{min-height:30px;padding:0 10px 0 12px;font-size:.8rem;font-weight:600}
+html:root[data-skin] .mp-back{min-height:36px;padding:6px 12px 6px 8px;font-size:.82rem;font-weight:600;box-shadow:none}
+html:root[data-skin] .rf-add{min-height:44px;margin-top:14px;font-size:.92rem;font-weight:700;box-shadow:none}
+html:root[data-skin] .icon-btn{width:36px;height:36px;box-shadow:none}
+html:root[data-skin] .dvr-sh{min-height:34px;font-weight:600;box-shadow:none}
+html:root[data-skin] .slx-b{font-weight:600;font-size:.88rem;padding:0 12px;gap:4px}
+html:root[data-skin] .slx-b .ch svg,html:root[data-skin] .slx-end svg{width:12px;height:12px}
+html:root[data-skin] .tico{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--accent)) 18%,transparent)}
+/* press feedback and keyboard focus on every button and tappable card */
+html:root[data-skin] :is(.btn,.chipx,.chip,.va,.mp-back,.icon-btn,.dvr-sh,.rf-add,.tile,.pre,.dur,.seg button,.subtabs button){-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-touch-callout:none;transition:transform .12s ease,background-color .15s ease,border-color .15s ease,filter .15s ease,opacity .15s ease,color .15s ease}
+html:root[data-skin] :is(.btn,.chipx,.chip,.va,.mp-back,.icon-btn,.dvr-sh,.rf-add,.tile,.pre,.dur):not(:disabled):active{transform:scale(.97)}
+html:root[data-skin] :is(.ovs-t,.ovc,.cp-r,.oc,.dvr,.dvp,.st-gen,.ov-ring,.st-badges,.tl2,.chl-h,.pi):not(:disabled):active{transform:scale(.988);transition:transform .12s ease}
+html:root[data-skin] :is(.ovs-t,.ovc,.cp-r,.oc,.dvr,.dvp,.st-gen,.tap){-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
+html:root[data-skin] :is(.btn,.chipx,.chip,.va,.mp-back,.icon-btn,.dvr-sh,.rf-add,.tile,.ovs-t,.ovc,.cp-r,.tap):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html:root[data-skin] .mx-stack.stuck{background:color-mix(in srgb,var(--bg) 93%,transparent)}
+html:root[data-skin] .mx-stack.stuck::after{opacity:0}
+html:root[data-skin] .cols.ov-cs{margin-bottom:16px}
+/* Monthly overview: smaller and quieter */
+html:root[data-skin] .mo-ov{padding:0 2px 12px}
+html:root[data-skin] .mo-lab{font-size:.76rem}
+html:root[data-skin] .mo-big{font-size:clamp(1.65rem,7.5vw,2.1rem);font-weight:700;margin:2px 0 8px}
+html:root[data-skin] .mo-sr>span{padding:3px 10px 5px 4px}
+html:root[data-skin] .mo-sr small{font-size:.68rem}
+html:root[data-skin] .mo-sr b{font-size:.82rem;margin-top:1px}
+html:root[data-skin] .mo-bar{height:32px}
+html:root[data-skin] .mo-bar span{width:32px;height:32px;font-size:.62rem;font-weight:700}
+html:root[data-skin] .mo-bar .p1{left:calc(var(--s)*1% - 32px)}
+html:root[data-skin] .mo-bar .d{background-size:7px 7px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 44px);mask-image:linear-gradient(90deg,transparent 0,#000 44px)}
+@media (max-width:359px){html:root[data-skin] .slx-b{font-size:.82rem;padding:0 9px}}
 </style>
 <style>
 html,body{margin:0;padding:0}
@@ -5588,9 +5632,10 @@ function amtField(id,key,label,ph){return '<div class="amount"><label class="lab
 var SLX_C='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 function slxCh(){return '<span class="ch" aria-hidden="true">'+SLX_C+SLX_C+'</span>'}
 function slxAttr(o){return o.type==='submit'?' type="submit"':' type="button" data-act="'+o.act+'"'+(o.attr||'')}
+function slxShort(l){return (l.indexOf('<')<0&&l.length>9&&l.indexOf(' ')>0)?l.split(' ')[0]:l}
 function slxBtn(o,side){
-  var t='<span class="sl-t">'+o.label+'</span>';
-  return '<button class="slx-b '+side+'"'+slxAttr(o)+(o.id?' id="'+o.id+'"':'')+(o.disabled?' disabled':'')+'>'+(side==='l'?slxCh()+t:t+slxCh())+'</button>';
+  var sh=slxShort(o.label),t='<span class="sl-t">'+sh+'</span>';
+  return '<button class="slx-b '+side+'"'+slxAttr(o)+(o.id?' id="'+o.id+'"':'')+(sh!==o.label?' aria-label="'+esc(o.label)+'"':'')+(o.disabled?' disabled':'')+'>'+(side==='l'?slxCh()+t:t+slxCh())+'</button>';
 }
 var SLX_TH='<svg class="t-h" viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M10 7l-5 5 5 5"/><path class="r" d="M14 7l5 5-5 5"/></svg><svg class="t-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="t-no" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 var SLX_T1='<svg class="t-h" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><svg class="t-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
