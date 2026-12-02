@@ -5237,11 +5237,6 @@ function salaryCard(P,m){
   if(cur&&bef){var df=cur.v-bef.v;chg='<p class="sal-chg '+(df>0?'up':df<0?'dn':'')+'">'+(df>0?'↗ '+inr(df)+' more than '+bef.lab:df<0?'↘ '+inr(-df)+' less than '+bef.lab:'Same as '+bef.lab)+'</p>'}
   return '<section class="card sal-c mp-sec">'+head+st+bars+chg+'<div class="sal-act"><button type="button" class="btn ghost sm" data-act="openSalary">'+ic('pen',14)+'Change salary</button></div></section>';
 }
-function incCats(P,m){
-  var M=m.M,chips=['salary'].concat(incKeys(M)).map(function(k){var t=INC[k]||INC.other;return '<button type="button" class="chip ic-c" data-act="quickInc" data-v="'+k+'"><span class="ic-i '+t[2]+'">'+ic(t[1],14)+'</span>'+esc(t[0])+'</button>'}).join('');
-  return '<section class="card inc-q mp-sec"><div class="card-h">'+hd('plus','Add by category','t-a')+'<button type="button" class="linkb" data-act="openIncCats">Manage</button></div><div class="chips">'+chips+
-    '<button type="button" class="chip ic-c add" data-act="openIncCats" aria-label="Add a new income category">'+ic('plus',14)+'New</button></div></section>';
-}
 function incHistory(P){
   var all=histRows(P).filter(function(r){return r.k==='i'}),lim=UI.incN||20;
   var head='<div class="rf-lh mp-sec"><h3>Income history</h3><span class="hint">'+all.length+(all.length===1?' entry':' entries')+'</span></div>';
@@ -5492,7 +5487,7 @@ function pageInc(P,m){
   var M=m.M,h=mHist(m);
   var hero=rfHero({cls:'inc',lab:'Income this month',amt:inr(m.incMo),chip:rfChip(m.incMo,h?h[0]:0,true),sub:h&&h[0]?'than last month':'',
     body:rfCmp(inr(m.incMo),inr(h?h[0]:0),'This month','Last month')+'<button type="button" class="rf-add" data-act="openIncome">'+ic('plus',18)+'Add income</button>'});
-  return mpHead('inc',true)+hero+incCats(P,m)+salaryCard(P,m)+incHistory(P)+
+  return mpHead('inc',true)+hero+salaryCard(P,m)+incHistory(P)+
     '<div class="stack mp-sec">'+incomeCard(P,m)+'</div>';
 }
 /* ---------- Categories page: every category with share, trend, budget and biggest expense ---------- */
@@ -5658,7 +5653,7 @@ function incomeSheet(P){
   return shell({form:'addIncome',icon:'dl',tone:'t-g',title:edit?'Edit income':'Add income',sub:edit?'Change the amount, category, note or date.':'Pick a category, or add your own.',err:true,
     body:amtField('iamt','iamt','Amount')+
       '<fieldset><legend class="lab">Category</legend><div class="tiles" data-chips="itype">'+tiles+'</div>'+
-        '<div class="row" style="margin-top:10px"><input class="in grow" id="newInc" data-ui="newInc" autocomplete="off" maxlength="24" aria-label="New category name" placeholder="Add your own category" value="'+esc(UI.newInc||'')+'"><button type="button" class="btn ghost sm" data-act="addIncCat">'+ic('plus',14)+'Add</button></div></fieldset>'+
+        '<div class="row" style="margin-top:10px"><input class="in grow" id="newInc" data-ui="newInc" autocomplete="off" maxlength="24" aria-label="New category name" placeholder="Add your own category" value="'+esc(UI.newInc||'')+'"><button type="button" class="btn ghost sm" data-act="addIncCat">'+ic('plus',14)+'Add</button></div>'+(M.icats&&M.icats.length?'<button type="button" class="linkb" data-act="openIncCats" style="margin-top:8px">Manage your categories</button>':'')+'</fieldset>'+
       '<div class="field"><label class="lab" for="inote">Note</label><input class="in" id="inote" autocomplete="off" data-ui="inote" placeholder="Where did it come from?" value="'+esc(UI.inote||'')+'"></div>'+
       (edit?'':'<fieldset><legend class="lab">When</legend><div class="chips" data-chips="iwhen">'+when+'</div></fieldset>')+
       '<div class="field"><label class="lab" for="idate">'+(edit?'Date':'Or pick another date')+'</label><input class="in" type="date" id="idate" data-ui="idate" max="'+TODAY+'" value="'+esc(UI.idate||'')+'"></div>',
