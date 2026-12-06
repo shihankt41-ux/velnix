@@ -6,7 +6,7 @@
 <title>velnix</title>
 <meta name="description" content="velnix: your money, daily routine and study in one calm place.">
 <meta name="theme-color" content="#DDE9E2">
-<script>(function(){var B="99a7f9f8aa";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var B="917d56dc7d";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
 <meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -2610,7 +2610,7 @@ html:root[data-skin] .bhr .mx-c{left:8px;right:30px}
 html:root[data-skin] .bhr .mx-stack::after{color:rgba(255,255,255,.82);opacity:1;bottom:0}
 html:root[data-skin] .bhr .mx-dots i{background:rgba(255,255,255,.45)}
 html:root[data-skin] .bhr .mx-dots i.on{background:#fff}
-/* Deposit / history / Withdraw pills, as in the reference */
+/* Income / history / Expenses pills, as in the reference */
 .bhr-act{display:flex;gap:8px;margin:14px 2px 0}
 .bhr-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 14px;border:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,var(--mc,var(--surface)));color:var(--ink);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .12s ease}
 .bhr-btn:active{transform:scale(.97)}
@@ -6000,9 +6000,9 @@ function soloOver(P){
   var m=mm(P),bv=money2(m.cash),net=round2(m.incMo-m.spMo),nt=money2(net);
   var hero='<section class="bhr" aria-label="Balance"><p class="bhr-l">Balance</p><b class="bhr-v" aria-label="Balance '+inrs(m.cash)+'"><span class="bhr-c">'+(bv.neg?'−':'')+'₹</span><span class="bhr-i">'+bv.i+'</span><span class="bhr-d">.'+bv.d+'</span></b>'+
     '<span class="bhr-chip">'+ic(net<0?'dl':'ul',13).replace('class="ic"','class="ic'+(net<0?' dn':'')+'"')+(net<0?'−':'+')+'₹'+nt.i+' this month</span><div class="bhr-st">'+mxStack(P,m)+'</div></section>'+
-    '<div class="bhr-act"><button type="button" class="bhr-btn" data-act="openIncome">'+ic('ul',17)+'Deposit</button>'+
+    '<div class="bhr-act"><button type="button" class="bhr-btn" data-act="openIncome">'+ic('ul',17)+'Income</button>'+
     '<button type="button" class="bhr-btn ic" data-act="mPage" data-v="hist" aria-label="History">'+ic('ud',19)+'</button>'+
-    '<button type="button" class="bhr-btn bhr-wd" data-act="openExpense">'+ic('dl',17)+'Withdraw</button></div>';
+    '<button type="button" class="bhr-btn bhr-wd" data-act="openExpense">'+ic('dl',17)+'Expenses</button></div>';
   return '<section class="mx-box" aria-label="Money overview">'+hero+'<div class="mx-body">'+recentCard(P)+catCard(P)+weekCard(P)+'</div></section>';
 }
 function mDock(mode,pg){
