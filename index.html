@@ -6,7 +6,7 @@
 <title>velnix</title>
 <meta name="description" content="velnix: your money, daily routine and study in one calm place.">
 <meta name="theme-color" content="#DDE9E2">
-<script>(function(){var B="11a38cac50";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var B="64802474cd";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
 <meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -2827,8 +2827,9 @@ html:root[data-skin] .sv-gw .lc,html:root[data-skin] .sv-gw svg{max-width:100%}
 html:root[data-skin] .bhr-dv .bhr-chip{min-width:0}
 html:root[data-skin] .svg-i{font-weight:700;font-size:1.1rem}
 html:root[data-skin] .sv-g .dvr-a.neg{color:var(--bad)}
-/* Categories bubbles: top 5, the shorter column centres against the taller one */
-html:root[data-skin] .cbx-grid{align-items:center}
+/* Categories bubbles: six fixed slots like the reference */
+html:root[data-skin] .cbx-grid{display:block;position:relative;width:100%;margin-top:8px;aspect-ratio:var(--ar,.78)}
+html:root[data-skin] .cbx-grid .cb{position:absolute}
 </style>
 <style>
 html,body{margin:0;padding:0}
@@ -5871,7 +5872,7 @@ function catCard(P){
   P.expenses.filter(function(e){return e.d.indexOf(month)===0}).forEach(function(e){by[e.cat]=(by[e.cat]||0)+e.amt;mo+=e.amt});
   var cats=Object.keys(by).sort(function(a,b){return by[b]-by[a]}),n=cats.length;
   if(!n)return '<section class="card m-cat cbd"><div class="cbd-h"><h3>Category Breakdown</h3><span>Total Categories <b>0</b></span></div><p class="empty">'+ic('pie',24)+'No spending this month yet.</p></section>';
-  var shown=cats.slice(0,5),mx=by[shown[0]],sel=Math.max(0,Math.min(UI.cbd||0,shown.length-1));
+  var shown=cats.slice(0,6),mx=by[shown[0]],sel=Math.max(0,Math.min(UI.cbd||0,shown.length-1));
   var cols=shown.map(function(c,i){
     var v=by[c],h=Math.max(7,Math.round(v/mx*100)),on=i===sel,pc=Math.round(v/mo*100);
     return '<button type="button" class="cbd-c k'+i+(on?' on':'')+'" data-act="cbdPick" data-i="'+i+'" style="--h:'+h+'%" aria-pressed="'+on+'" aria-label="'+esc(c)+', '+inr(v)+', '+pc+' percent of spending"><span class="cbd-b">'+
@@ -5880,7 +5881,7 @@ function catCard(P){
   var rows=shown.map(function(c,i){return '<button type="button" class="cbd-r k'+i+(i===sel?' on':'')+'" data-act="cbdPick" data-i="'+i+'"><span class="cbd-d"></span><span class="cbd-n">'+esc(c)+'</span><b>'+inr(by[c])+'</b><small>'+Math.round(by[c]/mo*100)+'%</small></button>'}).join('');
   return '<section class="card m-cat cbd"><div class="cbd-h"><h3>Category Breakdown</h3><span>Total Categories <b>'+n+'</b></span></div>'+
     '<div class="cbd-tot"><small>Total Spendings</small><b>'+inr(mo)+'</b></div><div class="cbd-chart" role="group" aria-label="Spending by category">'+cols+'</div>'+
-    '<div class="cbd-rows">'+rows+'</div>'+(n>5?'<p class="hint cbd-m">+ '+(n-5)+' more</p>':'')+vaF(vAll('mPage','cats','categories',{n:n>5?n:0}))+'</section>';
+    '<div class="cbd-rows">'+rows+'</div>'+(n>6?'<p class="hint cbd-m">+ '+(n-6)+' more</p>':'')+vaF(vAll('mPage','cats','categories',{n:n>6?n:0}))+'</section>';
 }
 function weekCard(P){
   var wkStart=iso(addDays(NOW,-6)),wk=sumAmt(P.expenses,function(e){return e.d>=wkStart&&e.d<=TODAY});
@@ -6143,19 +6144,22 @@ function cbWedge(sh){
   return '<svg class="cb-s" viewBox="-5 -5 110 110" aria-hidden="true"><path class="cb-w" d="M50 50L50 '+(50-r)+'A'+r+' '+r+' 0 '+lg+' 0 '+(50-r*sn).toFixed(2)+' '+(50-r*cs).toFixed(2)+'Z"/><path class="cb-a" d="M50 '+(50-R)+'A'+R+' '+R+' 0 '+lg+' 0 '+(50-R*sn).toFixed(2)+' '+(50-R*cs).toFixed(2)+'" fill="none"/></svg>';
 }
 function cbMoney(n){var q=money2(n);return '₹'+q.i+'<span class="cbx-d">.'+q.d+'</span>'}
+/* bubble slots (x, y, diameter) on a 670 wide board, laid out like the reference: big top-left, small top-right, small mid-left, the biggest mid-right, medium bottom-left, small bottom-right */
+var CBS={A:[33,16,308],B:[363,16,217],C:[55,348,205],D:[288,258,350],E:[68,581,275],F:[367,634,220]},
+  CBO={1:['D'],2:['D','A'],3:['D','A','E'],4:['D','A','E','B'],5:['D','A','E','C','B'],6:['D','A','E','C','B','F']};
 function pageCats(P,m){
   var rk=UI.cr==='l'||UI.cr==='q'||UI.cr==='a'?UI.cr:'m',per=catPeriod(rk),C=catStats(P,per),ord=['m','l','q','a'],nx=ord[(ord.indexOf(rk)+1)%4];
   var top='<div class="cbx-top"><span class="cbx-per">'+per.lab+'</span><button type="button" class="cbx-cal" data-act="catRange" data-v="'+nx+'" aria-label="Period: '+esc(per.lab)+'. Tap to change">'+ic('calendar',20)+'</button></div>';
   if(!C.n)return '<section class="cbx">'+top+'<p class="cbx-empty">'+ic('pie',24)+'No spending in this period yet. Expenses you add appear here as bubbles, sized by how much goes to each category.</p></section>';
-  var mx=C.by[C.keys[0]].amt,cols=[[],[]],hs=[0,0];
-  C.keys.slice(0,5).forEach(function(c,i){
-    var o=C.by[c],sh=o.amt/C.tot,w=50+50*Math.sqrt(o.amt/mx),k=hs[0]<=hs[1]?0:1,pc=(sh*100).toFixed(1);
-    cols[k].push('<button type="button" class="cb'+(i===0?' hi':'')+(w<72?' sm':'')+'" style="width:'+w.toFixed(1)+'%" data-act="catHist" data-v="'+esc(c)+'" aria-label="'+esc(c)+', '+pc+' percent, '+inr(o.amt)+'. Show its transactions">'+cbWedge(sh)+
-      '<span class="cb-in"><span class="cb-e" aria-hidden="true">'+catEmoji(c)+'</span><b class="cb-n">'+esc(c)+'</b><span class="cb-p">'+pc+'%</span></span></button>');
-    hs[k]+=w+4;
+  var keys=C.keys.slice(0,6),n=keys.length,box=CBO[n].map(function(k){return CBS[k]}),
+    y0=Math.min.apply(null,box.map(function(q){return q[1]})),y1=Math.max.apply(null,box.map(function(q){return q[1]+q[2]})),hh=y1-y0,bub='';
+  keys.forEach(function(c,i){
+    var o=C.by[c],sh=o.amt/C.tot,q=box[i],pc=(sh*100).toFixed(1),x=n===1?(670-q[2])/2:q[0];
+    bub+='<button type="button" class="cb'+(i===0?' hi':'')+(q[2]<230?' sm':'')+'" style="left:'+(x/6.7).toFixed(2)+'%;top:'+((q[1]-y0)/hh*100).toFixed(2)+'%;width:'+(q[2]/6.7).toFixed(2)+'%" data-act="catHist" data-v="'+esc(c)+'" aria-label="'+esc(c)+', '+pc+' percent, '+inr(o.amt)+'. Show its transactions">'+cbWedge(sh)+
+      '<span class="cb-in"><span class="cb-e" aria-hidden="true">'+catEmoji(c)+'</span><b class="cb-n">'+esc(c)+'</b><span class="cb-p">'+pc+'%</span></span></button>';
   });
   var t2=C.keys.slice(0,2).map(function(c){var o=C.by[c];return '<button type="button" class="cbx-t" data-act="catHist" data-v="'+esc(c)+'" aria-label="'+esc(c)+', '+inr(o.amt)+'. Show its transactions"><span class="r1"><span>'+esc(c)+'</span><span class="cbx-te" aria-hidden="true">'+catEmoji(c)+'</span></span><b>'+cbMoney(o.amt)+'</b></button>'}).join('');
-  return '<section class="cbx" aria-label="Spending by category">'+top+'<div class="cbx-grid"><div class="cbx-col">'+cols[0].join('')+'</div><div class="cbx-col">'+cols[1].join('')+'</div></div>'+
+  return '<section class="cbx" aria-label="Spending by category">'+top+'<div class="cbx-grid" style="--ar:'+(670/hh).toFixed(4)+'">'+bub+'</div>'+
     '<div class="cbx-sh"><div class="cbx-sh-h"><h3>Expenses</h3><button type="button" data-act="mPage" data-v="hist">View All</button></div><div class="cbx-tot" aria-label="Total spent '+inr(C.tot)+'">'+cbMoney(C.tot)+'</div><div class="cbx-tl">'+t2+'</div></div></section>';
 }
 
