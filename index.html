@@ -6,7 +6,7 @@
 <title>velnix</title>
 <meta name="description" content="velnix: your money, daily routine and study in one calm place.">
 <meta name="theme-color" content="#DDE9E2">
-<script>(function(){var B="860883df16";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var B="99a7f9f8aa";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
 <meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -4029,13 +4029,13 @@ function ovHero(P){
   return '<div class="ov-wrap"><section class="ov-stage'+(np<3?' part':'')+'" style="--k:'+np+'" aria-label="Overview">'+left+(mid?'<div class="st-m'+(on('ring')?'':' nrg')+'">'+mid+'</div>':'')+right+'</section></div>';
 }
 function ovRecent(P){
-  var M=moneyOf(P),tx=P.expenses.map(function(e){return {d:e.d,a:-e.amt,n:e.desc,c:e.cat,k:'x'}}).concat(M.income.map(function(e){var t=INC[e.type]||INC.other;return {d:e.d,a:e.amt,n:e.note||t[0],c:t[0],k:'i',ic:t[1]}}));
+  var tx=P.expenses.map(function(e){return {d:e.d,a:-e.amt,n:e.desc,c:e.cat,k:'x'}});
   tx.forEach(function(t,i){t.ix=i});
   tx.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:b.ix-a.ix});
   var rows=tx.slice(0,6).map(function(t){
     return '<li class="li"><span class="ctile '+(t.k==='i'?'t-g':tone(t.c))+'">'+(t.k==='i'?ic(t.ic||'coins',17):cic(t.c,17))+'</span><div>'+esc(t.n)+'<small>'+esc(t.c)+' · '+dlabel(t.d)+'</small></div><span class="num '+(t.a>0?'pos':'')+'">'+(t.a>0?'+':'−')+inr(Math.abs(t.a))+'</span></li>';
   }).join('');
-  return '<section class="card"><div class="card-h">'+hd('receipt','Recent transactions','t-g')+vAll('goMP','hist','transactions')+'</div><ul class="list">'+(rows||'<li class="empty">'+ic('receipt',24)+'No transactions yet.</li>')+'</ul></section>';
+  return '<section class="card"><div class="card-h">'+hd('receipt','Recent transactions','t-g')+vAll('goMP','hist','transactions')+'</div><ul class="list">'+(rows||'<li class="empty">'+ic('receipt',24)+'No expenses yet.</li>')+'</ul></section>';
 }
 function ovWeek(P){
   var St=studyOf(P),W=weekStats(St),tot=W.reduce(function(a,x){return a+x.s+x.p},0);
@@ -5885,12 +5885,12 @@ function weekCard(P){
   return '<section class="card m-7d"><div class="card-h">'+hd('calendar','Last 7 days','t-a')+'<span class="hint">'+inr(wk)+' total</span></div>'+chart7(P)+vaF(vAll('mPage','hist','transactions'))+'</section>';
 }
 function recentCard(P){
-  var rows=histRows(P).slice(0,4),list='';
+  var rows=histRows(P).filter(function(r){return r.k!=='i'}).slice(0,4),list='';
   rows.forEach(function(r){
     var inc=r.k==='i',t=inc?(INC[r.type]||INC.other):null;
     list+='<li class="rx"><span class="rx-i ctile '+(inc?t[2]:tone(r.s))+'">'+(inc?ic(t[1],19):cic(r.s,19))+'</span><div class="rx-m"><b>'+esc(r.t)+'</b><small>'+(inc?'Income':esc(r.s))+' · '+dlabel(r.d)+'</small></div><div class="rx-a"><b class="'+(inc?'pos':'')+'">'+(inc?'+':'−')+inr(r.amt)+'</b></div></li>';
   });
-  return '<section class="card m-rec"><div class="card-h"><h3 class="hd m-rh">Recent Transactions</h3>'+vAll('mPage','hist','transactions',{text:'View All'})+'</div><ul class="rx-l">'+(list||'<li class="empty">'+ic('receipt',24)+'No transactions yet.</li>')+'</ul></section>';
+  return '<section class="card m-rec"><div class="card-h"><h3 class="hd m-rh">Recent Transactions</h3>'+vAll('mPage','hist','transactions',{text:'View All'})+'</div><ul class="rx-l">'+(list||'<li class="empty">'+ic('receipt',24)+'No expenses yet.</li>')+'</ul></section>';
 }
 function goalList(P){return gscope(P)==='us'?coupleOf().goals:moneyOf(P).goals}
 function gscope(P){return S.tab==='money'&&S.moneyMode==='us'&&partnerOf(P)?'us':'me'}
