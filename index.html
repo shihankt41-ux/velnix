@@ -6,7 +6,7 @@
 <title>velnix</title>
 <meta name="description" content="velnix: your money, daily routine and study in one calm place.">
 <meta name="theme-color" content="#DDE9E2">
-<script>(function(){var B="9d232a493b";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var B="da37da248e";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
 <meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -2538,7 +2538,7 @@ html:root[data-skin] .mo-bar .d{background-size:7px 7px;-webkit-mask-image:linea
 .mpg-h{grid-template-columns:auto auto;justify-content:space-between;align-items:center;margin-bottom:10px}
 .mpg-hist{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 11px;border-radius:999px;border:0;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .mpg-hist svg{color:var(--mgf,var(--accent))}
-.mpg{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 -4px}
+.mpg{display:flex;align-items:flex-start;overflow-x:hidden;overflow-y:hidden;touch-action:pan-y;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 -4px}
 .mpg::-webkit-scrollbar{display:none}
 .mpg-p{flex:none;width:100%;min-width:0;box-sizing:border-box;padding:0 4px;scroll-snap-align:start;scroll-snap-stop:always}
 .mpg-p>:first-child{margin-top:0}
@@ -2910,9 +2910,6 @@ html:root[data-skin] .ov-one .ovs-t:active{transform:none;background:color-mix(i
 html:root[data-skin] .ov-one .ovs-t:focus-visible{outline-offset:-3px;border-radius:0}
 @media (hover:hover){html:root[data-skin] .ov-one .ovs-t:hover{background:color-mix(in srgb,var(--ink) 3%,var(--surface,#fff));border-color:transparent}}
 @media (min-width:700px){html:root[data-skin] .ov-sums.ov-one{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* Money pages: the top card row no longer swipes sideways; the + and one card fill the row */
-html:root[data-skin] .dvcs.rfx{overflow:hidden;scroll-snap-type:none;touch-action:pan-y}
-html:root[data-skin] .dvcs.rfx .dvc{flex:1 1 0;width:auto;min-width:0}
 </style>
 <style>
 html,body{margin:0;padding:0}
@@ -6189,10 +6186,11 @@ function rfCard(c,lab,amt,l,r,side,chip){
 }
 function rfHero(o){
   /* Debts-page style: a row of coloured cards with the black + first, then a tinted section card for the detail */
-  var c=o.cls==='spt'?'k':o.cls==='bud'?'n':'g',pr=String(o.sub||'').split(' · ');
-  return '<section class="dvcs rfx'+(o.add?'':' one')+' '+(o.cls||'')+'" aria-label="'+esc(o.lab)+'">'+
+  var c=o.cls==='spt'?'k':o.cls==='bud'?'n':'g',pr=String(o.sub||'').split(' · '),ex=o.ex||[];
+  return '<section class="dvcs rfx'+(ex.length||o.add?'':' one')+' '+(o.cls||'')+'" aria-label="'+esc(o.lab)+'">'+
     (o.add?'<button type="button" class="dvc-add" data-act="'+o.add[0]+'" aria-label="'+o.add[1]+'">'+ic('plus',22)+'</button>':'')+
-    rfCard(c,o.lab,o.amt,pr[0],pr[1],o.side,o.chip)+'</section>'+
+    rfCard(c,o.lab,o.amt,pr[0],pr[1],o.side,o.chip)+
+    ex.map(function(x){return rfCard(x[0],x[1],x[2],x[3],x[4])}).join('')+'</section>'+
     (o.body?'<section class="dvb rfx-b '+(o.cls||'')+'">'+(o.bt?'<h3 class="dvb-t">'+o.bt+'</h3>':'')+o.body+'</section>':'');
 }
 function rfCmp(a,b,la,lb){return '<div class="rf-cmp"><div><small>'+la+'</small><b>'+a+'</b></div><div><small>'+lb+'</small><b>'+b+'</b></div></div>'}
