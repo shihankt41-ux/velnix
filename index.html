@@ -6,7 +6,7 @@
 <title>velnix</title>
 <meta name="description" content="velnix: your money, daily routine and study in one calm place.">
 <meta name="theme-color" content="#DDE9E2">
-<script>(function(){var B="da37da248e";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var B="117df4b487";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
 <meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -2910,6 +2910,30 @@ html:root[data-skin] .ov-one .ovs-t:active{transform:none;background:color-mix(i
 html:root[data-skin] .ov-one .ovs-t:focus-visible{outline-offset:-3px;border-radius:0}
 @media (hover:hover){html:root[data-skin] .ov-one .ovs-t:hover{background:color-mix(in srgb,var(--ink) 3%,var(--surface,#fff));border-color:transparent}}
 @media (min-width:700px){html:root[data-skin] .ov-sums.ov-one{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* ===== Motion polish: every bar, ring, bubble and row eases in; controls and sheets move smoothly ===== */
+@keyframes hUp{from{height:0}}
+@keyframes cbIn{from{opacity:0;transform:scale(.5)}}
+@keyframes arcIn{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes segIn{from{opacity:0;transform:scaleX(0)}}
+@keyframes rowIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes sink{to{transform:translateY(46px);opacity:.35}}
+.fx .sal-bar i{animation:hUp .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms)}
+.fx .rf-bar i,.fx .svg-b i{animation:wIn 1s cubic-bezier(.2,.8,.2,1) .15s both}
+.fx .cp-bar i{transform-origin:0 50%;animation:segIn .8s cubic-bezier(.2,.8,.2,1) both}
+.fx .cp-bar i:nth-child(2){animation-delay:.07s}.fx .cp-bar i:nth-child(3){animation-delay:.14s}.fx .cp-bar i:nth-child(4){animation-delay:.21s}.fx .cp-bar i:nth-child(n+5){animation-delay:.28s}
+.fx .cbd-t i{animation:hUp .95s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms)}
+.fx .cbx-grid .cb{animation:cbIn .65s cubic-bezier(.3,1.35,.5,1) both;animation-delay:var(--d,0ms)}
+.fx .cb-a{stroke-dasharray:1;animation:arcIn 1.1s cubic-bezier(.3,.7,.3,1) .25s both}
+.fx .cb-w{animation:fadeA .8s ease .15s both}
+.fx2 li.rf-li,.fx2 li.svg-w,.fx2 li.dvr-w,.fx2 li.task,.fx2 .cbl-r{animation:rowIn .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k,0) * 45ms + 120ms)}
+/* controls respond softly instead of snapping (low specificity, so any control with its own transition keeps it) */
+button,[role="button"],[role="tab"],a,input,select,textarea,label{transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease,opacity .22s ease}
+.rf-bar i,.svg-b i,.cbd-t i,.sal-bar i,.cp-bar i{transition:width .7s cubic-bezier(.2,.8,.2,1),height .7s cubic-bezier(.2,.8,.2,1),flex-grow .7s cubic-bezier(.2,.8,.2,1)}
+/* a sheet slides away instead of vanishing */
+.sheet-back.out{animation:fadeOut .2s ease both;pointer-events:none}
+.sheet-back.out .sheet{animation:sink .2s cubic-bezier(.4,0,1,1) both}
+@media (prefers-reduced-motion:reduce){.sheet-back.out,.sheet-back.out .sheet{animation:none!important}}
 </style>
 <style>
 html,body{margin:0;padding:0}
@@ -3873,24 +3897,93 @@ document.addEventListener('keydown',function(e){
 });
 /* motion: cards rise in when a view opens, charts and rings draw, amounts count up */
 var CU_AMT=/^[−\-+]?(₹\d[\d,]*(\.\d+)?[kL]?|\d[\d,]*(\.\d+)?%)$/,CU_DUR=/^\d+ h( \d+ m)?$|^\d+ m$/;
-function countUp(el,delay){
-  var txt=el.textContent.trim(),re=/\d[\d,]*(\.\d+)?/g,toks=[],m;
+var CU_MON=/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b|\d May\b|\bMay \d/,CU_ID=0,NUMPREV={};
+function calmMotion(){try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
+/* which texts are safe to roll: amounts, percentages, counts and durations; never dates, clock times or years */
+function cuOk(el,tx){
+  if(!tx||tx.length>36)return false;
+  if(CU_AMT.test(tx)||CU_DUR.test(tx))return true;
+  if(el.classList.contains('bhr-i')&&/^\d[\d,]*$/.test(tx))return true;
+  if(CU_MON.test(tx)||/\d:\d\d/.test(tx))return false;
+  if(/\b\d{4}\b/.test(tx)&&tx.indexOf('₹')<0)return false;
+  if(/₹\s?\d/.test(tx)||/\d(\.\d+)?%/.test(tx))return true;
+  return /^\d[\d,]*(\.\d+)? (days?|goals?|entries|entry|people|person|categories|category|tasks?|glasses|transactions?)\b/.test(tx)||/^\d+ of \d+/.test(tx);
+}
+/* rolls the numbers inside one element. A number that already showed a value rolls from it to the new value; a new one rolls up from zero */
+function countUp(el,delay,key,lvl){
+  var cur=el.textContent.trim(),txt=(el.__cuF!==undefined&&(cur===el.__cuS||cur===el.__cuF))?el.__cuF:cur,re=/\d[\d,]*(\.\d+)?/g,toks=[],m;
   while((m=re.exec(txt)))toks.push({i:m.index,l:m[0].length,v:parseFloat(m[0].replace(/,/g,'')),dec:m[1]?m[1].length-1:0,com:m[0].indexOf(',')>=0});
   if(!toks.length)return;
-  function build(e){
+  var e0=0,prev=key?NUMPREV[key]:undefined;
+  if(key)NUMPREV[key]=toks.length===1?toks[0].v:-1;
+  if(lvl===1&&prev!==undefined&&toks.length===1){
+    if(prev===toks[0].v){el.__cuF=txt;el.__cuS=txt;if(cur!==txt)el.textContent=txt;return}
+    if(prev>=0&&toks[0].v>0)e0=Math.min(3,prev/toks[0].v);
+  }
+  function build(f){
     var out='',pos=0;
-    toks.forEach(function(t){var v=t.v*e,str=t.dec?v.toFixed(t.dec):String(Math.round(v));if(t.com)str=Math.round(v).toLocaleString('en-IN');out+=txt.slice(pos,t.i)+str;pos=t.i+t.l});
+    toks.forEach(function(t){var v=t.v*f,str=t.dec?v.toFixed(t.dec):String(Math.round(v));if(t.com)str=Math.round(v).toLocaleString('en-IN');out+=txt.slice(pos,t.i)+str;pos=t.i+t.l});
     return out+txt.slice(pos);
   }
-  var t0=performance.now()+delay,D=1100;
-  el.setAttribute('data-f',txt);
-  el.textContent=build(0);
+  var id=++CU_ID,t0=performance.now()+delay,D=e0?750:1100;
+  el.__cuId=id;el.__cuF=txt;el.setAttribute('data-f',txt);
+  el.__cuS=build(e0);el.textContent=el.__cuS;
   function step(now){
-    var p=Math.min(1,Math.max(0,(now-t0)/D)),e=1-Math.pow(1-p,3);
-    if(p>=1){el.textContent=txt;return}
-    el.textContent=build(e);requestAnimationFrame(step);
+    if(el.__cuId!==id)return;
+    var p=Math.min(1,Math.max(0,(now-t0)/D)),e=1-Math.pow(1-p,4);
+    if(p>=1){el.__cuS=txt;el.textContent=txt;return}
+    el.__cuS=build(e0+(1-e0)*e);el.textContent=el.__cuS;requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
+}
+function cuScan(scope,lvl,page){
+  var n=0,list=scope.querySelectorAll('*'),cnt={};
+  for(var k=0;k<list.length&&n<160;k++){
+    var el=list[k];
+    if(el.children.length||el.closest('.sheet-back')||el.closest('.ax')||el.classList.contains('ax'))continue;
+    if(page){var pp=el.closest('.mpg-p');if(pp&&pp!==page)continue}
+    var tx=el.textContent.trim();
+    if(!cuOk(el,tx))continue;
+    var di=el.closest('[data-id]'),base=S.tab+'|'+(UI.mp||'')+'|'+(di?di.getAttribute('data-id'):'')+'|'+String(el.className&&el.className.baseVal!==undefined?el.className.baseVal:el.className||el.tagName);
+    cnt[base]=(cnt[base]||0)+1;
+    countUp(el,120+Math.min(n,12)*30,base+'#'+cnt[base],lvl);n++;
+  }
+}
+/* stagger delays for charts, bars, bubbles and list rows inside a section */
+function fxDelays(scope){
+  scope.querySelectorAll('.chart').forEach(function(c){
+    var a=0,b=0;
+    c.querySelectorAll('.w-s,.w-p,.bar,.s-a,.s-b').forEach(function(el){el.style.setProperty('--d',Math.min(a++*45,700)+'ms')});
+    c.querySelectorAll('.ld,.q-d,.f-d,.s-n').forEach(function(el){el.style.setProperty('--d',(450+Math.min(b++*70,600))+'ms')});
+  });
+  scope.querySelectorAll('.sal-bar').forEach(function(el,i){el.style.setProperty('--d',Math.min(i*70,420)+'ms')});
+  scope.querySelectorAll('.cbx-grid .cb').forEach(function(el,i){el.style.setProperty('--d',Math.min(i*85,500)+'ms')});
+  scope.querySelectorAll('.cbd-t i').forEach(function(el,i){el.style.setProperty('--d',Math.min(i*60,360)+'ms')});
+  scope.querySelectorAll('li.rf-li,li.svg-w,li.dvr-w,li.task,.cbl-r').forEach(function(el,i){el.style.setProperty('--k',Math.min(i,12))});
+}
+/* a Money page was opened: play its entrance, bars, charts and numbers again */
+function pageFx(p){
+  if(!p||calmMotion())return;
+  p.__fxAt=performance.now();
+  p.classList.remove('fx','fx2');void p.offsetWidth;
+  var i=0;
+  p.querySelectorAll(':scope > *').forEach(function(el){el.classList.add('fxi');el.style.setProperty('--i',Math.min(i++,8))});
+  fxDelays(p);
+  p.classList.add('fx','fx2');
+  /* the page (or #root) may already carry .fx, so a class toggle alone would not replay; restart every one-shot animation inside it */
+  var all=p.querySelectorAll('*');
+  for(var q=0;q<all.length;q++){
+    var el=all[q];if(typeof el.getAnimations!=='function')break;
+    var an=el.getAnimations();
+    for(var w=0;w<an.length;w++){
+      try{if(window.CSSAnimation&&!(an[w] instanceof CSSAnimation))continue;
+        var it=an[w].effect&&an[w].effect.getComputedTiming().iterations;
+        if(it===Infinity)continue;
+        an[w].cancel();an[w].play()}catch(e){}
+    }
+  }
+  cuScan(p,2,null);
+  clearTimeout(p.__fxT);p.__fxT=setTimeout(function(){p.classList.remove('fx','fx2')},2400);
 }
 function svgEl(t,a){var e=document.createElementNS('http://www.w3.org/2000/svg',t);for(var k in a)e.setAttribute(k,a[k]);return e}
 /* premium touches added after each render: hatched bars with one lit bar and a value pill, pulsing end dots with a guide line */
@@ -3937,19 +4030,9 @@ function postFx(lvl){
     var i=0;
     main.querySelectorAll(':scope > *:not(.cols):not(.sheet-back):not(.fab):not(.mdock):not(.mdock-sp), :scope > .cols > *:not(.stack), :scope > .cols > .stack > *').forEach(function(el){el.classList.add('fxi');el.style.setProperty('--i',Math.min(i++,9))});
   }
-  main.querySelectorAll('.chart').forEach(function(c){
-    var a=0,b=0;
-    c.querySelectorAll('.w-s,.w-p,.bar,.s-a,.s-b').forEach(function(el){el.style.setProperty('--d',Math.min(a++*45,700)+'ms')});
-    c.querySelectorAll('.ld,.q-d,.f-d,.s-n').forEach(function(el){el.style.setProperty('--d',(450+Math.min(b++*70,600))+'ms')});
-  });
-  var n=0,list=main.querySelectorAll('*');
-  for(var k=0;k<list.length&&n<70;k++){
-    var el=list[k];
-    if(el.children.length||el.closest('.sheet-back')||el.closest('.ax')||el.classList.contains('ax'))continue;
-    var tx=el.textContent.trim();
-    if(tx.length>14||!(CU_AMT.test(tx)||CU_DUR.test(tx)))continue;
-    countUp(el,120+Math.min(n,12)*30);n++;
-  }
+  fxDelays(main);
+  var mg=document.getElementById('mpg'),act=mg&&mg.children[Math.max(0,MPAGES.indexOf(UI.mp))]||null;
+  cuScan(main,lvl,act);
 }
 
 /* ---------- today ---------- */
@@ -6274,7 +6357,7 @@ function catStats(P,per){
 }
 function cbWedge(sh){
   var th=Math.min(Math.max(sh,.004),.995)*2*Math.PI,r=50,R=53.5,lg=th>Math.PI?1:0,sn=Math.sin(th),cs=Math.cos(th);
-  return '<svg class="cb-s" viewBox="-5 -5 110 110" aria-hidden="true"><path class="cb-w" d="M50 50L50 '+(50-r)+'A'+r+' '+r+' 0 '+lg+' 0 '+(50-r*sn).toFixed(2)+' '+(50-r*cs).toFixed(2)+'Z"/><path class="cb-a" d="M50 '+(50-R)+'A'+R+' '+R+' 0 '+lg+' 0 '+(50-R*sn).toFixed(2)+' '+(50-R*cs).toFixed(2)+'" fill="none"/></svg>';
+  return '<svg class="cb-s" viewBox="-5 -5 110 110" aria-hidden="true"><path class="cb-w" d="M50 50L50 '+(50-r)+'A'+r+' '+r+' 0 '+lg+' 0 '+(50-r*sn).toFixed(2)+' '+(50-r*cs).toFixed(2)+'Z"/><path class="cb-a" pathLength="1" d="M50 '+(50-R)+'A'+R+' '+R+' 0 '+lg+' 0 '+(50-R*sn).toFixed(2)+' '+(50-R*cs).toFixed(2)+'" fill="none"/></svg>';
 }
 function cbMoney(n){var q=money2(n);return '₹'+q.i+'<span class="cbx-d">.'+q.d+'</span>'}
 /* bubble slots (x, y, diameter) on a 670 wide board, laid out like the reference: big top-left, small top-right, small mid-left, the biggest mid-right, medium bottom-left, small bottom-right */
@@ -6707,6 +6790,7 @@ function mpgSet(n,g,ps){
   for(var j=0;j<ps.length;j++)ps[j].setAttribute('aria-hidden',j===n?'false':'true');
   var f=document.getElementById('mpFab');if(f){var inc=UI.mp==='inc';f.dataset.act=inc?'openIncome':'openExpense';f.setAttribute('aria-label',inc?'Add income':'Add expense')}
   g.style.height=ps[n].offsetHeight+'px';
+  if(performance.now()-(ps[n].__fxAt||0)>1000)pageFx(ps[n]);
   if(window.scrollY>0)window.scrollTo(0,0);
 }
 function viewMoney(P){
@@ -7215,9 +7299,14 @@ var ACT={
   part:function(b){var P=cur(),c=studyOf(P).chapters.find(function(x){return x.id===b.dataset.id}),i=+b.dataset.n;if(!c)return;c.done[i]=!c.done[i];P.xp=Math.max(0,P.xp+(c.done[i]?5:-5));if(c.done[i])toast('+5 XP · '+c.name+', part '+(i+1));render()},
   delCh:function(b){var St=studyOf(cur());St.chapters=St.chapters.filter(function(x){return x.id!==b.dataset.id});toast('Chapter deleted');render()},
   openExpense:function(){UI.xid='';UI.note='';UI.xdesc0='';UI.fopen=null;UI.fadd='';UI.xmore=false;UI.escope=(S.tab==='money'&&S.moneyMode==='us'&&partnerOf(cur()))?'us':'me';UI.expenseOpen=true;UI.sheetKind='expense';UI.err='';UI.sheetFresh=true;render();UI.sheetFresh=false;var a=$('#amt');if(a)a.focus()},
-  closeExpense:function(){UI.expenseOpen=false;UI.err='';render();var o=$('[data-act="openExpense"],[data-act="openStudyLog"],[data-act="openGoals"],[data-act="openPlan"],[data-act="openIncome"],[data-act="openPot"],[data-act="openDc"]');if(o)o.focus()},
+  closeExpense:function(){
+    var sb=document.querySelector('.sheet-back');
+    if(sb&&!sb.classList.contains('out')&&!calmMotion()){sb.classList.add('out');clearTimeout(ACT.__ct);ACT.__ct=setTimeout(function(){if(document.querySelector('.sheet-back.out'))ACT.closeNow()},210);return}
+    ACT.closeNow();
+  },
+  closeNow:function(){UI.expenseOpen=false;UI.err='';render();var o=$('[data-act="openExpense"],[data-act="openStudyLog"],[data-act="openGoals"],[data-act="openPlan"],[data-act="openIncome"],[data-act="openPot"],[data-act="openDc"]');if(o)o.focus()},
   moneyMode:function(b){FX=2;mxReset();S.moneyMode=b.dataset.v;UI.mp='';render()},
-  mPage:function(b){UI.hback='';UI.hedit=false;UI.hdel='';var pv=b.dataset.v||'',pg=document.getElementById('mpg'),pi=MPAGES.indexOf(pv);if(pg&&pi>=0&&!UI.expenseOpen){pg.scrollTo({left:pi*pg.clientWidth,behavior:'smooth'});return}FX=2;mxReset();UI.mp=b.dataset.v||'';UI.expenseOpen=false;if(UI.mp==='hist')UI.hn=60;render();window.scrollTo(0,0);var t=b.closest&&b.closest('.mp-tabs')?$('.mp-tabs [data-v="'+UI.mp+'"]'):$('.mp-back');if(t)t.focus({preventScroll:true})},
+  mPage:function(b){UI.hback='';UI.hedit=false;UI.hdel='';var pv=b.dataset.v||'',pg=document.getElementById('mpg'),pi=MPAGES.indexOf(pv);if(pg&&pi>=0&&!UI.expenseOpen){pg.scrollTo({left:pi*pg.clientWidth,behavior:'smooth'});pageFx(pg.children[pi]);return}FX=2;mxReset();UI.mp=b.dataset.v||'';UI.expenseOpen=false;if(UI.mp==='hist')UI.hn=60;render();window.scrollTo(0,0);var t=b.closest&&b.closest('.mp-tabs')?$('.mp-tabs [data-v="'+UI.mp+'"]'):$('.mp-back');if(t)t.focus({preventScroll:true})},
   catRange:function(b){var k=b.dataset.v;UI.cr=k==='l'||k==='q'||k==='a'?k:'m';render();var n=$('.cbx-p.on');if(n)n.focus({preventScroll:true})},
   catHist:function(b){FX=2;mxReset();UI.hq=b.dataset.v||'';UI.hf='exp';UI.hn=60;UI.hback='cats';UI.mp='hist';UI.expenseOpen=false;render();window.scrollTo(0,0)},
   catAllTog:function(){UI.catAll=!UI.catAll;render()},
