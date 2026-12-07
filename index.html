@@ -6,7 +6,7 @@
 <title>velnix</title>
 <meta name="description" content="velnix: your money, daily routine and study in one calm place.">
 <meta name="theme-color" content="#DDE9E2">
-<script>(function(){var B="117df4b487";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var B="48118a3b0e";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
 <meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -2538,9 +2538,9 @@ html:root[data-skin] .mo-bar .d{background-size:7px 7px;-webkit-mask-image:linea
 .mpg-h{grid-template-columns:auto auto;justify-content:space-between;align-items:center;margin-bottom:10px}
 .mpg-hist{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 11px;border-radius:999px;border:0;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .mpg-hist svg{color:var(--mgf,var(--accent))}
-.mpg{display:flex;align-items:flex-start;overflow-x:hidden;overflow-y:hidden;touch-action:pan-y;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 -4px}
+.mpg{display:flex;align-items:flex-start;overflow:hidden;touch-action:pan-y;margin:0 -4px;position:relative}
 .mpg::-webkit-scrollbar{display:none}
-.mpg-p{flex:none;width:100%;min-width:0;box-sizing:border-box;padding:0 4px;scroll-snap-align:start;scroll-snap-stop:always}
+.mpg-p{flex:none;width:100%;min-width:0;box-sizing:border-box;padding:0 4px;transform:translate3d(calc(var(--mi,0) * -100%),0,0);transition:transform .42s cubic-bezier(.2,.8,.2,1);will-change:transform}
 .mpg-p>:first-child{margin-top:0}
 @media (prefers-reduced-motion:reduce){.mpg{scroll-behavior:auto}}
 
@@ -6760,28 +6760,23 @@ function mpPager(P,m,mp){
   var T=[['inc','Income','dl'],['left','Left','wallet'],['spent','Spent','ul'],['cats','Categories','pie'],['budget','Budget','target']];
   var head='<div class="mp-bar mpg-bar"><button type="button" class="mp-back" data-act="mBack" aria-label="Back to Money">'+ic('chev',16)+'<span class="mp-bl">Money</span></button>'+
     '<div class="subtabs mp-tabs mpg-tabs" role="tablist" aria-label="Money pages">'+T.map(function(x){return '<button type="button" role="tab" class="'+(mp===x[0]?'on':'')+'" aria-selected="'+(mp===x[0])+'" data-act="mPage" data-v="'+x[0]+'">'+ic(x[2],15)+x[1]+'</button>'}).join('')+'</div></div>';
-  return head+'<div class="mpg" id="mpg" aria-label="Money pages, swipe sideways">'+MPAGES.map(function(k){return '<section class="mpg-p" data-p="'+k+'" aria-label="'+MPG[k][0]+'"'+(k===mp?'':' aria-hidden="true"')+'>'+pg[k]+'</section>'}).join('')+'</div>';
+  return head+'<div class="mpg" id="mpg" style="--mi:'+Math.max(0,MPAGES.indexOf(mp))+'" aria-label="Money pages">'+MPAGES.map(function(k){return '<section class="mpg-p" data-p="'+k+'" aria-label="'+MPG[k][0]+'"'+(k===mp?'':' aria-hidden="true"')+'>'+pg[k]+'</section>'}).join('')+'</div>';
 }
 function mpFab(mp){
   var inc=mp==='inc';
   return UI.expenseOpen?'':'<button type="button" class="fab always" id="mpFab" data-act="'+(inc?'openIncome':'openExpense')+'" aria-label="'+(inc?'Add income':'Add expense')+'">'+ic('plus',26)+'</button>';
 }
-/* swipable Money pages: scroll-snap pager, page state follows the swipe */
+/* Money pages: placed side by side and moved with a transform, so switching never depends on scrolling */
 function mhFit(){
   try{var w=document.querySelector('.wrap');if(!w||!document.querySelector('.appbar.bhr-top'))return;var cs=getComputedStyle(w);document.documentElement.style.setProperty('--mh-up',Math.max(0,w.getBoundingClientRect().top+(window.pageYOffset||0)+(parseFloat(cs.paddingTop)||0))+'px')}catch(e){}
 }
 window.addEventListener('resize',mhFit);
 function mpgInit(){
   var g=document.getElementById('mpg');if(!g)return;
-  var ps=g.children,i=Math.max(0,MPAGES.indexOf(UI.mp));
-  var idx=function(){return Math.max(0,Math.min(ps.length-1,Math.round(g.scrollLeft/(g.clientWidth||1))))};
-  var size=function(){var p=ps[idx()];if(p)g.style.height=p.offsetHeight+'px'};
-  var pin=function(){g.scrollLeft=i*g.clientWidth;size()},hold=true;
-  pin();
-  requestAnimationFrame(function(){pin();requestAnimationFrame(function(){pin();setTimeout(function(){hold=false},60)})});
-  if(window.ResizeObserver){var ro=new ResizeObserver(function(){if(hold)pin();else size()});for(var k=0;k<ps.length;k++)ro.observe(ps[k])}
-  var raf=0;
-  g.addEventListener('scroll',function(){if(hold)return;cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){if(!g.isConnected)return;var n=idx();if(MPAGES[n]!==UI.mp)mpgSet(n,g,ps)})},{passive:true});
+  var ps=g.children;
+  var size=function(){var p=ps[Math.max(0,MPAGES.indexOf(UI.mp))];if(p)g.style.height=p.offsetHeight+'px'};
+  size();
+  if(window.ResizeObserver){var ro=new ResizeObserver(size);for(var k=0;k<ps.length;k++)ro.observe(ps[k])}
 }
 function mpgSet(n,g,ps){
   UI.mp=MPAGES[n];
@@ -7306,7 +7301,7 @@ var ACT={
   },
   closeNow:function(){UI.expenseOpen=false;UI.err='';render();var o=$('[data-act="openExpense"],[data-act="openStudyLog"],[data-act="openGoals"],[data-act="openPlan"],[data-act="openIncome"],[data-act="openPot"],[data-act="openDc"]');if(o)o.focus()},
   moneyMode:function(b){FX=2;mxReset();S.moneyMode=b.dataset.v;UI.mp='';render()},
-  mPage:function(b){UI.hback='';UI.hedit=false;UI.hdel='';var pv=b.dataset.v||'',pg=document.getElementById('mpg'),pi=MPAGES.indexOf(pv);if(pg&&pi>=0&&!UI.expenseOpen){pg.scrollTo({left:pi*pg.clientWidth,behavior:'smooth'});pageFx(pg.children[pi]);return}FX=2;mxReset();UI.mp=b.dataset.v||'';UI.expenseOpen=false;if(UI.mp==='hist')UI.hn=60;render();window.scrollTo(0,0);var t=b.closest&&b.closest('.mp-tabs')?$('.mp-tabs [data-v="'+UI.mp+'"]'):$('.mp-back');if(t)t.focus({preventScroll:true})},
+  mPage:function(b){UI.hback='';UI.hedit=false;UI.hdel='';var pv=b.dataset.v||'',pg=document.getElementById('mpg'),pi=MPAGES.indexOf(pv);if(pg&&pi>=0&&!UI.expenseOpen){pg.style.setProperty('--mi',pi);mpgSet(pi,pg,pg.children);return}FX=2;mxReset();UI.mp=b.dataset.v||'';UI.expenseOpen=false;if(UI.mp==='hist')UI.hn=60;render();window.scrollTo(0,0);var t=b.closest&&b.closest('.mp-tabs')?$('.mp-tabs [data-v="'+UI.mp+'"]'):$('.mp-back');if(t)t.focus({preventScroll:true})},
   catRange:function(b){var k=b.dataset.v;UI.cr=k==='l'||k==='q'||k==='a'?k:'m';render();var n=$('.cbx-p.on');if(n)n.focus({preventScroll:true})},
   catHist:function(b){FX=2;mxReset();UI.hq=b.dataset.v||'';UI.hf='exp';UI.hn=60;UI.hback='cats';UI.mp='hist';UI.expenseOpen=false;render();window.scrollTo(0,0)},
   catAllTog:function(){UI.catAll=!UI.catAll;render()},
