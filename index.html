@@ -6,7 +6,7 @@
 <title>velnix</title>
 <meta name="description" content="velnix: your money, daily routine and study in one calm place.">
 <meta name="theme-color" content="#DDE9E2">
-<script>(function(){var B="59361e62b4";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var B="332e90508a";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
 <meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -2129,11 +2129,11 @@ html:root[data-skin] .dvtl .dvr-sh{padding:0;width:36px;min-height:36px;justify-
   /* the round add button sits inside the pill, in its middle slot */
   .mdock,.mdock.mdock-l{left:0;right:0;bottom:calc(var(--dkb) + 5px);align-items:center;pointer-events:none}
   .fab,.fab.study,.fab.always{left:50%;right:auto;margin-left:-25px;bottom:calc(var(--dkb) + 5px);display:grid;place-items:center}
-  :root:root:root[data-nt="5"] .mdock,:root:root:root[data-nt="6"] .mdock,:root:root:root[data-nt="5"] .mdock.mdock-l,:root:root:root[data-nt="6"] .mdock.mdock-l{bottom:calc(var(--dkb) + var(--dkh) + 12px)}
-  :root:root:root[data-nt="5"] .fab,:root:root:root[data-nt="6"] .fab,:root:root:root[data-nt="5"] .fab.study,:root:root:root[data-nt="6"] .fab.study,:root:root:root[data-nt="5"] .fab.always,:root:root:root[data-nt="6"] .fab.always{bottom:calc(var(--dkb) + var(--dkh) + 12px)}
+  :root:root:root[data-nt="3"] .mdock,:root:root:root[data-nt="5"] .mdock,:root:root:root[data-nt="6"] .mdock,:root:root:root[data-nt="3"] .mdock.mdock-l,:root:root:root[data-nt="5"] .mdock.mdock-l,:root:root:root[data-nt="6"] .mdock.mdock-l{bottom:calc(var(--dkb) + var(--dkh) + 12px)}
+  :root:root:root[data-nt="3"] .fab,:root:root:root[data-nt="3"] .fab.study,:root:root:root[data-nt="3"] .fab.always,:root:root:root[data-nt="5"] .fab,:root:root:root[data-nt="6"] .fab,:root:root:root[data-nt="5"] .fab.study,:root:root:root[data-nt="6"] .fab.study,:root:root:root[data-nt="5"] .fab.always,:root:root:root[data-nt="6"] .fab.always{bottom:calc(var(--dkb) + var(--dkh) + 12px)}
   :root:root:root .fab,:root:root:root .mdk.add{width:50px;height:50px;padding:0;gap:0;border:0;border-radius:50%;font-size:0;background:var(--fabc);color:var(--fabi);pointer-events:auto;
     box-shadow:none;transition:transform .16s cubic-bezier(.34,1.56,.64,1)}
-  :root:root:root[data-nt="5"] .fab,:root:root:root[data-nt="6"] .fab,:root:root:root[data-nt="5"] .mdk.add,:root:root:root[data-nt="6"] .mdk.add{box-shadow:0 10px 22px -8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.1)}
+  :root:root:root[data-nt="3"] .fab,:root:root:root[data-nt="3"] .mdk.add,:root:root:root[data-nt="5"] .fab,:root:root:root[data-nt="6"] .fab,:root:root:root[data-nt="5"] .mdk.add,:root:root:root[data-nt="6"] .mdk.add{box-shadow:0 10px 22px -8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.1)}
   :root:root:root .mdk.add{display:inline-flex;align-items:center;justify-content:center}
   :root:root:root .fab:active,:root:root:root .mdk.add:active{transform:scale(.9)}
   .fab svg,.mdk.add svg{width:22px;height:22px;stroke-width:2.6;color:var(--fabi);filter:none}
@@ -2954,6 +2954,67 @@ li.hsw.go .hsw-a.dl{background:color-mix(in srgb,var(--bad,#E5484D) 88%,#000)}
 .hdc{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:var(--mc2,var(--surface-2))}
 .hdc .rf-t{flex:1;min-width:0}
 @media (prefers-reduced-motion:reduce){.hsw-s,li.hsw{transition:none!important}}
+/* Funds: extra reserves like the General one, and a slimmer Start a goal row */
+html:root[data-skin] .sv-body{min-width:0;max-width:100%}
+html:root[data-skin] .sv-body>*{min-width:0;max-width:100%}
+html:root[data-skin] .sv-e{overflow:hidden}
+/* Savings: same clean white rows and cards as the Debts page */
+html:root[data-skin] .sv-body>.sv-rs,html:root[data-skin] .sv-body>.sv-e,html:root[data-skin] .sv-body>.sv-gw{margin-top:22px}
+html:root[data-skin] .sv-rs .dvt-all{display:inline-flex;align-items:center;gap:5px}
+html:root[data-skin] .sv-rs .rs-b{margin-right:6px}
+html:root[data-skin] .sv-rs .rs-b:last-child{margin-right:10px}
+html:root[data-skin] .sv-rs .rs-b[disabled]{opacity:.38;cursor:default}
+html:root[data-skin] .sv-rs .svg-r:not(button){cursor:default}
+html:root[data-skin] .sv-e .sv-ec{padding:12px;border-radius:22px;background:var(--mc);min-width:0}
+html:root[data-skin] .sv-e .sv-et{display:block;margin:0 2px 8px;font-size:.8rem;font-weight:600;color:var(--ink-2,#5b6b63)}
+html:root[data-skin] .sv-e .tpls{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px;margin:0;padding-bottom:2px;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html:root[data-skin] .sv-e .tpls::-webkit-scrollbar{display:none}
+html:root[data-skin] .sv-e .chip{flex:none;min-height:0;padding:7px 12px;font-size:.78rem;gap:5px;background:var(--mhc,#EAF2EC);border:0;box-shadow:none}
+html:root[data-skin] .sv-e .chip svg{width:13px;height:13px}
+html:root[data-skin] .sv-gw .sv-gc{padding:12px 10px 8px;border-radius:22px;background:var(--mc);min-width:0}
+html:root[data-skin] .sv-gw .sv-gc svg{max-width:100%}
+/* Habit, Study and Journal: same green header, pills, tiles and white sections as Savings and Debts */
+html:root[data-skin] .tb-box .bhr-chip{border:0;font:inherit;font-size:.78rem;font-weight:500}
+html:root[data-skin] .tb-box .examchip{display:flex;width:max-content;max-width:100%;margin:12px auto 0;padding:5px 13px;gap:6px;border:0;border-radius:999px;background:rgba(255,255,255,.14);box-shadow:none;font-size:.78rem;font-weight:500;color:rgba(255,255,255,.92)}
+html:root[data-skin] .tb-box .examchip>svg{width:14px;height:14px;color:#fff}
+html:root[data-skin] .tb-box .examchip small{color:rgba(255,255,255,.75)}
+html:root[data-skin] .tb-box .examchip:focus-within{outline-color:#fff}
+html:root[data-skin] .sv-body>.cols{margin-top:20px;gap:20px}
+html:root[data-skin] .sv-body>.cols>.stack{gap:20px;min-width:0}
+html:root[data-skin] .sv-body>.cols .tkx{margin-top:0}
+html:root[data-skin] .sv-body>.tkx{margin-top:20px}
+html:root[data-skin] .tb-box .bhr-c,html:root[data-skin] .tb-box .bhr-d{margin-left:.07em}
+html:root[data-skin] .tb-box .bhr-i+.bhr-c+ .bhr-i{margin-left:.1em}
+html:root[data-skin] .tkx{min-width:0}
+.tkx-n{font-size:.82rem;font-weight:600;color:var(--ink-2)}
+.tkx-c{padding:14px;border-radius:22px;background:var(--mc);box-shadow:0 1px 2px rgba(18,52,36,.05),0 12px 24px -20px rgba(18,52,36,.32);min-width:0}
+.tkx-c .big{margin-top:0}
+.tkx .tasks{margin:0;display:grid;gap:6px}
+.tkx .tasks .task{padding:10px 12px;border:0;border-radius:20px;background:var(--mc);box-shadow:0 1px 2px rgba(18,52,36,.05),0 12px 24px -20px rgba(18,52,36,.32)}
+.tkx .tasks .empty{padding:22px 14px;border-radius:20px;background:var(--mc);list-style:none;text-align:center}
+.tkx-add{margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:12px;border-radius:22px;background:var(--mc);box-shadow:0 1px 2px rgba(18,52,36,.05),0 12px 24px -20px rgba(18,52,36,.32)}
+.tkx-add .in{min-width:0;width:100%}
+.tkx-go{width:46px;height:46px;min-height:0;padding:0;border-radius:50%;justify-content:center}
+.tkx-r{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.tkx-r .in{min-width:0;width:100%}
+.tkx-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.tkx-2 .in{min-width:0;width:100%}
+.tkx-c .glasses{margin-top:0}
+.tkx-c .bar-t{margin-top:12px}
+.tkx-fc .tkx-ch{margin-top:12px}
+.tkx-fc .tkx-bt{margin-top:12px}
+.tkx-jf{display:grid;gap:12px}
+.tkx-jf .field{margin:0}
+.tkx-jf textarea.in{min-height:150px}
+.tkx-j{gap:6px}
+.tkx-jr{padding:12px 14px}
+.tkx-jr .lab{display:block}
+.tkx-jr p{margin:4px 0 0;line-height:1.5;overflow-wrap:anywhere}
+.tk-past .empty{padding:22px 14px;border-radius:20px;background:var(--mc);text-align:center}
+html:root[data-skin] .cols.study .card{border-radius:22px;box-shadow:0 1px 2px rgba(18,52,36,.05),0 12px 24px -20px rgba(18,52,36,.32)}
+html:root[data-skin] .cols.study .card .hico{display:none}
+html:root[data-skin] .cols.study .card .card-h h3.hd{font-size:1.1rem}
+@media (min-width:900px){html:root[data-skin] .sv-body{max-width:868px;margin-left:auto;margin-right:auto}}
 </style>
 <style>
 html,body{margin:0;padding:0}
@@ -3259,7 +3320,7 @@ function fromHsl(h,s,l){h=((h%360)+360)%360;var c=(1-Math.abs(2*l-1))*s,x=c*(1-M
 var GRID4='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2.2"/></svg>';
 function moneyHero(){
   if(UI.ins)return false;
-  if(S.tab==='people')return true;
+  if(S.tab==='people'||S.tab==='tasks'||S.tab==='study'||S.tab==='journal')return true;
   if(S.tab!=='money'||S.moneyMode==='us')return false;
   var mp=UI.mp;return !(mp==='hist'||mp==='inc'||mp==='left'||mp==='spent'||mp==='budget'||mp==='cats');
 }
@@ -3793,7 +3854,7 @@ function ckRun(){
 function renderBoot(){$('#root').innerHTML='<div class="boot">'+brand()+'<div class="p-busy" role="status"><i class="spin"></i><span>Signing you in…</span></div><div class="skl" aria-hidden="true"><i></i><i></i><i></i></div></div>'}
 
 /* ---------- app shell ---------- */
-var TABS=[['today','Overview','grid'],['tasks','Tasks and habits','tasks','Tasks'],['study','Study','cap'],['money','Money','wallet'],['people','Savings & Debts','piggy','Save & Debt'],['history','History','clock'],['journal','Journal','pen']];
+var TABS=[['today','Overview','grid'],['tasks','Tasks and habits','tasks','Tasks'],['study','Study','cap'],['money','Money','wallet'],['people','Savings & Debts','piggy','Save & Debt'],['journal','Journal','pen']];
 var PGT={today:'Overview',tasks:'Tasks and habits',study:'Study',money:'Money',people:'Savings & Debts',history:'History',journal:'Journal'};
 function studyOn(){return !!(S&&S.showStudy)}
 function tasksOn(){return !!(S&&S.showTasks)}
@@ -3820,7 +3881,7 @@ function renderApp(){
   if(UI.expenseOpen&&UI.sheetKind==='dash')v+=dashSheet(P);
   if(UI.ins&&UI.expenseOpen)v+=insSheet(P);
   var TL=tabList();document.documentElement.setAttribute('data-nt',String(TL.length));
-  var nav='<nav class="tabs" aria-label="Sections">'+TL.map(function(t){return '<button class="tab" data-act="tab" data-v="'+t[0]+'" '+((t[0]==='history'?(S.tab==='money'&&UI.mp==='hist'):t[0]==='money'?(S.tab==='money'&&UI.mp!=='hist'):S.tab===t[0])&&!UI.ins?'aria-current="page"':'')+' aria-label="'+t[1]+'" title="'+t[1]+'">'+ic(t[2],18)+'<span class="tl">'+(t[3]?'<span class="tl-f">'+t[1]+'</span><span class="tl-s">'+t[3]+'</span>':t[1])+'</span></button>'}).join('')+'</nav>';
+  var nav='<nav class="tabs" aria-label="Sections">'+TL.map(function(t){return '<button class="tab" data-act="tab" data-v="'+t[0]+'" '+(S.tab===t[0]&&!UI.ins?'aria-current="page"':'')+' aria-label="'+t[1]+'" title="'+t[1]+'">'+ic(t[2],18)+'<span class="tl">'+(t[3]?'<span class="tl-f">'+t[1]+'</span><span class="tl-s">'+t[3]+'</span>':t[1])+'</span></button>'}).join('')+'</nav>';
   var lv='<div class="lvl2"><div class="lv-h"><span class="ctile t-s">'+ic('star',16)+'</span><div><b>Level '+level(P)+'</b><small>'+(P.xp%300)+' / 300 XP</small></div></div><span class="xpbar" aria-hidden="true"><i style="width:'+Math.round((P.xp%300)/3)+'%"></i></span></div>';
   $('#root').innerHTML='<div class="shell"><aside class="side"><div class="side-brand">'+brand()+'</div>'+nav+'<div class="side-foot">'+lv+'</div></aside>'+
     '<div class="content"><header class="appbar'+(moneyHero()?' bhr-top':'')+'">'+topbar(P)+'<div class="pg"><h1'+(S.tab==='money'||UI.ins?' class="vh"':'')+'>'+(UI.ins?'Insights Analytics':PGT[S.tab])+'</h1></div>'+
@@ -4242,39 +4303,51 @@ function ovUpcoming(P){
   return '<section class="card"><div class="card-h">'+hd('calendar','Upcoming','t-s')+'</div><ul class="list">'+(rows||'<li class="empty">'+ic('calendar',24)+'Nothing coming up.</li>')+'</ul>'+(it.length>4?vaF(vAll('upAll','','upcoming',{text:UI.upAll?'Show less':'View all',n:UI.upAll?0:it.length,exp:!!UI.upAll})):'')+'</section>';
 }
 
+/* shared pieces for the Habit, Study and Journal tabs: green header, pills, tiles and white sections, as on Savings */
+function tkSec(title,right,body,cls){return '<section class="dvt tkx'+(cls?' '+cls:'')+'" aria-label="'+esc(title)+'"><div class="dvt-h"><h3>'+title+'</h3>'+(right||'')+'</div>'+body+'</section>'}
+function tkNote(t){return '<span class="tkx-n">'+t+'</span>'}
+function tabBox(label,al,big,chip,bar,acts){
+  return '<section class="mx-box sv-box tb-box"><section class="bhr bhr-sv" aria-label="'+esc(label)+'"><p class="bhr-l">'+label+'</p><b class="bhr-v" aria-label="'+esc(al)+'">'+big+'</b>'+(chip||'')+(bar||'')+'</section><div class="bhr-act">'+acts+'</div></section>';
+}
+function tabBar(p,al){return '<div class="bhr-pg" role="img" aria-label="'+esc(al)+'"><i style="width:'+Math.max(0,Math.min(100,p))+'%"></i></div>'}
+function durBig(m){
+  m=Math.max(0,Math.round(m));var h=Math.floor(m/60),r=m%60;
+  if(!h)return '<span class="bhr-i">'+r+'</span><span class="bhr-c"> m</span>';
+  return '<span class="bhr-i">'+h+'</span><span class="bhr-c"> h</span>'+(r?' <span class="bhr-i">'+r+'</span><span class="bhr-c"> m</span>':'');
+}
 function wTasks(P){
   var done=P.tasks.filter(function(t){return t.done}).length,total=P.tasks.length;
-  var tasks=P.tasks.length?P.tasks.map(function(t){
+  var rows=P.tasks.length?P.tasks.map(function(t){
     return '<li class="task '+(t.done?'done':'')+'"><button class="chk" data-act="toggle" data-id="'+t.id+'" aria-pressed="'+t.done+'" aria-label="Mark “'+esc(t.title)+'” '+(t.done?'not done':'done')+'">'+ic('check',16)+'</button>'+
       '<div><span class="tt">'+esc(t.title)+'</span><span class="tm">'+(t.time?ic('clock',12)+esc(t.time)+' · ':'')+ic('repeat',12)+esc(t.rep)+'</span></div>'+
       '<span class="prio p-'+t.prio+'">'+ic('flag',13)+({high:'High',med:'Medium',low:'Low'})[t.prio]+'</span>'+
       '<button class="x" data-act="delTask" data-id="'+t.id+'" aria-label="Delete “'+esc(t.title)+'”">'+ic('x',16)+'</button></li>';
-  }).join(''):'<p class="empty">No tasks yet. Add your first step below.</p>';
-  return '<section class="card"><div class="card-h">'+hd('tasks','Today’s tasks','t-a')+'<span class="hint">'+done+' of '+total+' done</span></div><ul class="tasks">'+tasks+'</ul>'+
-    '<form class="form" data-form="addTask" novalidate><div class="row"><div class="field grow"><label class="lab" for="taskName">New task</label><input class="in" id="taskName" data-ui="taskName" autocomplete="off" placeholder="What is the next small step?" value="'+esc(UI.taskName||'')+'"></div>'+
-    '<div class="field" style="width:120px"><label class="lab" for="taskTime">Reminder</label><input class="in" type="time" id="taskTime" data-ui="taskTime" value="'+esc(UI.taskTime||'')+'"></div>'+
-    '<div class="field" style="width:120px"><label class="lab" for="taskPrio">Priority</label><select class="in" id="taskPrio" data-ui="prio"><option value="high"'+(UI.prio==='high'?' selected':'')+'>High</option><option value="med"'+(UI.prio==='med'?' selected':'')+'>Medium</option><option value="low"'+(UI.prio==='low'?' selected':'')+'>Low</option></select></div>'+
-    '<button class="btn" type="submit">'+ic('plus',16)+'Add task</button></div></form></section>';
+  }).join(''):'<li class="empty">'+ic('tasks',24)+'No tasks yet. Add your first step below.</li>';
+  return tkSec('Today’s tasks',tkNote(done+' of '+total+' done'),'<ul class="tasks tkx-l">'+rows+'</ul>'+
+    '<form class="tkx-add" data-form="addTask" novalidate><label class="vh" for="taskName">New task</label><input class="in" id="taskName" data-ui="taskName" autocomplete="off" placeholder="What is the next small step?" value="'+esc(UI.taskName||'')+'">'+
+    '<button class="btn tkx-go" type="submit" aria-label="Add task">'+ic('plus',20)+'</button>'+
+    '<div class="tkx-r"><label class="vh" for="taskTime">Reminder</label><input class="in" type="time" id="taskTime" data-ui="taskTime" value="'+esc(UI.taskTime||'')+'" title="Reminder time">'+
+    '<label class="vh" for="taskPrio">Priority</label><select class="in" id="taskPrio" data-ui="prio"><option value="high"'+(UI.prio==='high'?' selected':'')+'>High</option><option value="med"'+(UI.prio==='med'?' selected':'')+'>Medium</option><option value="low"'+(UI.prio==='low'?' selected':'')+'>Low</option></select></div></form>','tk-tasks');
 }
 function wWater(P){
-  return '<section class="card"><div class="card-h">'+hd('drop','Water','t-a')+'<span class="hint">Goal 8 glasses</span></div><div class="glasses">'+
-      Array.from({length:8},function(_,i){return '<button class="glass '+(i<P.water?'on':'')+'" data-act="water" data-n="'+(i+1)+'" aria-pressed="'+(i<P.water)+'" aria-label="'+(i+1)+' glasses">'+ic('drop',18)+'</button>'}).join('')+'</div><p class="hint" style="margin-top:10px">'+P.water+' of 8 glasses · '+(P.water*0.25)+' L</p></section>';
+  return tkSec('Water',tkNote(P.water+' of 8 · '+(P.water*0.25)+' L'),'<div class="tkx-c"><div class="glasses">'+
+      Array.from({length:8},function(_,i){return '<button class="glass '+(i<P.water?'on':'')+'" data-act="water" data-n="'+(i+1)+'" aria-pressed="'+(i<P.water)+'" aria-label="'+(i+1)+' glasses">'+ic('drop',18)+'</button>'}).join('')+'</div></div>','tk-water');
 }
 function wFocus(P){
-  return '<section class="card"><div class="card-h">'+hd('timer','Focus timer','t-s')+'<span class="hint">'+P.focusMin+' min today</span></div><div class="big" id="timeText">'+fmt(FOCUS.left)+'</div>'+
-      '<div class="chips" style="margin-top:12px">'+[15,25,50].map(function(m){return '<button class="chip '+(FOCUS.len===m?'on':'')+'" data-act="focusLen" data-m="'+m+'">'+m+' min</button>'}).join('')+'</div>'+
-      '<div class="row" style="margin-top:12px"><button class="btn sm" data-act="focusToggle">'+ic(FOCUS.run?'pause':'play',15)+(FOCUS.run?'Pause':'Start')+'</button><button class="btn ghost sm" data-act="focusReset">'+ic('reset',15)+'Reset</button></div></section>';
+  return tkSec('Focus timer',tkNote(P.focusMin+' min today'),'<div class="tkx-c tkx-fc"><div class="big" id="timeText">'+fmt(FOCUS.left)+'</div>'+
+      '<div class="chips tkx-ch">'+[15,25,50].map(function(m){return '<button class="chip '+(FOCUS.len===m?'on':'')+'" data-act="focusLen" data-m="'+m+'">'+m+' min</button>'}).join('')+'</div>'+
+      '<div class="row tkx-bt"><button class="btn sm" data-act="focusToggle">'+ic(FOCUS.run?'pause':'play',15)+(FOCUS.run?'Pause':'Start')+'</button><button class="btn ghost sm" data-act="focusReset">'+ic('reset',15)+'Reset</button></div></div>','tk-focus');
 }
 function wMood(P){
   var moods=['Low','Meh','Okay','Good','Great'];
-  return '<section class="card">'+hd('face','Mood and energy','t-r')+'<div class="chips" style="margin-top:12px" role="group" aria-label="Mood">'+moods.map(function(m,i){return '<button class="chip '+(P.mood===i+1?'on':'')+'" data-act="mood" data-n="'+(i+1)+'" aria-pressed="'+(P.mood===i+1)+'">'+ic('m'+(i+1),16)+m+'</button>'}).join('')+'</div>'+
-      '<div class="row" style="margin-top:14px;justify-content:space-between"><label class="lab sl t-s" for="energy">'+ic('bolt',14)+'Energy</label><span class="hint" id="energyOut">'+P.energy+' of 5</span></div><input class="slider" type="range" id="energy" min="1" max="5" step="1" value="'+P.energy+'" data-bind="energy"></section>';
+  return tkSec('Mood and energy','','<div class="tkx-c"><div class="chips" role="group" aria-label="Mood">'+moods.map(function(m,i){return '<button class="chip '+(P.mood===i+1?'on':'')+'" data-act="mood" data-n="'+(i+1)+'" aria-pressed="'+(P.mood===i+1)+'">'+ic('m'+(i+1),16)+m+'</button>'}).join('')+'</div>'+
+      '<div class="row" style="margin-top:14px;justify-content:space-between"><label class="lab sl t-s" for="energy">'+ic('bolt',14)+'Energy</label><span class="hint" id="energyOut">'+P.energy+' of 5</span></div><input class="slider" type="range" id="energy" min="1" max="5" step="1" value="'+P.energy+'" data-bind="energy"></div>','tk-mood');
 }
 function wSleep(P){
   var sm=sleepMins(P),goal=450;
-  return '<section class="card"><div class="card-h">'+hd('moon','Sleep','t-a')+'<span class="hint">Goal 7 h 30 m</span></div><div class="big">'+hm(sm)+'</div><div class="bar-t '+(sm>=goal?'good':'')+'"><i style="width:'+Math.min(100,Math.round(sm/goal*100))+'%"></i></div>'+
+  return tkSec('Sleep',tkNote('Goal 7 h 30 m'),'<div class="tkx-c"><div class="big">'+hm(sm)+'</div><div class="bar-t '+(sm>=goal?'good':'')+'"><i style="width:'+Math.min(100,Math.round(sm/goal*100))+'%"></i></div>'+
       '<p class="hint" style="margin-top:8px">'+(sm>=goal?'Goal met.':(goal-sm)+' min short of your goal.')+'</p>'+
-      '<div class="row" style="margin-top:12px"><div class="field grow"><label class="lab sl" for="bed">'+ic('moon',14)+'Bedtime</label><input class="in" type="time" id="bed" data-bind="bed" value="'+P.bed+'"></div><div class="field grow"><label class="lab sl t-s" for="wake">'+ic('sun',14)+'Wake up</label><input class="in" type="time" id="wake" data-bind="wake" value="'+P.wake+'"></div></div></section>';
+      '<div class="tkx-2"><div class="field"><label class="lab sl" for="bed">'+ic('moon',14)+'Bedtime</label><input class="in" type="time" id="bed" data-bind="bed" value="'+P.bed+'"></div><div class="field"><label class="lab sl t-s" for="wake">'+ic('sun',14)+'Wake up</label><input class="in" type="time" id="wake" data-bind="wake" value="'+P.wake+'"></div></div></div>','tk-sleep');
 }
 
 /* ---------- dashboard: customise, range filter, insights ---------- */
@@ -4569,7 +4642,7 @@ function dashSheet(P){
       return '<li class="dw'+(on?'':' off')+'"><span class="ctile t-a">'+ic(h[2],17)+'</span><b>'+h[1]+'</b><span class="dw-a">'+dwSw(on,'dHero',h[0],h[1])+'</span></li>';
     }).join('')+'</ul></section>';
   }
-  var ks=D.order.filter(function(k){return (WID[k].h||'ov')===sc&&(studyOn()||!WID[k].st)});
+  var ks=D.order.filter(function(k){return (WID[k].h||'ov')===sc&&(studyOn()||!WID[k].st)&&k!=='focus'});
   body+='<section class="dw-s">'+(flat?'<h4 class="skh lab">'+(sc==='ov'?'Cards below':'Cards')+'</h4>':'')+'<ul class="dw-l">'+ks.map(function(k,i){
     var on=D.hide.indexOf(k)<0,mv=flat?'':'<button type="button" class="icon-btn sm up" data-act="dMove" data-k="'+k+'" data-d="-1" aria-label="Move '+esc(WID[k].t)+' up"'+(i===0?' disabled':'')+'>'+ic('chev',16)+'</button>'+
       '<button type="button" class="icon-btn sm" data-act="dMove" data-k="'+k+'" data-d="1" aria-label="Move '+esc(WID[k].t)+' down"'+(i===ks.length-1?' disabled':'')+'>'+ic('chev',16)+'</button>';
@@ -5020,7 +5093,7 @@ WORDER.splice(WORDER.indexOf('hours'),0,'peak');
 /* every card lives on the page it is about */
 (function(){
   var H={flow:'minc',cats:'mspent',stack:'mspent',pay:'mspent',budget:'mspent',funnel:'mleft',miles:'save',peak:'study',hours:'study',bubble:'study',streak:'study',subj:'study',focuss:'study',scatter:'study',
-    tasks:'tasks',water:'tasks',focus:'tasks',mood:'tasks',sleep:'tasks',prio:'tasks',ttrend:'tasks',habits:'tasks',cal:'tasks',review:'streak',balance:'streak',ach:'streak'};
+    tasks:'tasks',water:'tasks',focus:'study',mood:'tasks',sleep:'tasks',prio:'tasks',ttrend:'tasks',habits:'tasks',cal:'tasks',review:'streak',balance:'streak',ach:'streak'};
   Object.keys(WID).forEach(function(k){WID[k].h=H[k]||'ov'});
 })();
 var PRESETS={
@@ -5120,8 +5193,8 @@ function insRows(P,key){
     add(l.d,l.ts,g.name,(key==='act'?INSA.sav+' • ':'')+(l.amt<0?'Taken out':'Saved'),l.amt,l.amt,sl,sn,ic(g.icon||'piggy',18),money(l.amt),{k:'sav',id:l.id,g:g.id});
   })});
   if(wantS)resLog(M).forEach(function(l){
-    var sl=key==='act'?'sav':'reserve',sn=key==='act'?INSA.sav:'General reserve',tt=l.t==='use'?(l.n||'Spent'):l.t==='back'?'Moved to balance':'Added from balance';
-    add(l.d,l.ts,'General reserve',(key==='act'?INSA.sav+' • ':'')+tt,l.amt,l.amt,sl,sn,ic('shield',18),money(l.amt),{k:'rsv',id:l.id});
+    var sl=key==='act'?'sav':'reserve',sn=key==='act'?INSA.sav:fundName(M,l.f),tt=l.t==='use'?(l.n||'Spent'):l.t==='back'?'Moved to balance':'Added from balance';
+    add(l.d,l.ts,fundName(M,l.f),(key==='act'?INSA.sav+' • ':'')+tt,l.amt,l.amt,sl,sn,ic('shield',18),money(l.amt),{k:'rsv',id:l.id});
   });
   if(wantD)P.people.forEach(function(p){(p.log||[]).forEach(function(e){
     var sl=key==='act'?'debt':p.id,sn=key==='act'?INSA.debt:p.name,nt=e.note||(e.pay?'Payment':'Entry');
@@ -5271,16 +5344,16 @@ function viewToday(P){
 }
 
 /* ---------- tasks and habits (own tab, off until switched on in Settings) ---------- */
-function tkTop(P){
-  var done=P.tasks.filter(function(t){return t.done}).length,total=P.tasks.length,p=total?Math.round(done/total*100):0;
-  return '<section class="card tk-sum" aria-label="Today"><div class="tk-main"><div><span class="lab">Today</span><b class="tk-big">'+done+' of '+total+'<small>tasks done</small></b></div><span class="tk-pct">'+p+'%</span></div>'+
-    '<div class="bar-t'+(total&&done===total?' good':'')+'" role="img" aria-label="'+p+' percent of tasks done"><i style="width:'+p+'%"></i></div>'+
-    '<div class="tk-chips"><button type="button" class="chipx" data-act="goStreak" aria-label="'+streakOf(P)+'-day streak. Open streak">'+ic('flame',15)+streakOf(P)+'-day streak</button><span class="chipx">'+ic('drop',15)+P.water+' of 8 water</span><span class="chipx">'+ic('moon',15)+hm(sleepMins(P))+' sleep</span>'+
-    '<button type="button" class="chipx ico cust" data-act="dashEdit" data-v="tasks" aria-label="Customise tasks and habits" title="Customise">'+ic('sliders',16)+'</button></div></section>';
-}
 function viewTasks(P){
+  var done=P.tasks.filter(function(t){return t.done}).length,total=P.tasks.length,p=total?Math.round(done/total*100):0,st=streakOf(P);
   var L=zoneList('L','tasks').map(function(k){return WID[k].f(P)}).join(''),R=zoneList('R','tasks').map(function(k){return WID[k].f(P)}).join('');
-  return tkTop(P)+((L||R)?'<div class="cols"><div class="stack">'+L+'</div><div class="stack">'+R+'</div></div>':'')+insScope(P,'tasks');
+  var chip='<span class="bhr-chip">'+(!total?'No tasks yet':done===total?'All done today':p+'% done')+'</span>';
+  var acts='<button type="button" class="bhr-btn" data-act="tkAdd">'+ic('plus',17)+'Add task</button>'+
+    '<button type="button" class="bhr-btn" data-act="goStreak" aria-label="'+st+'-day streak. Open streak">'+ic('flame',17)+'Streak</button>'+
+    '<button type="button" class="bhr-btn ic" data-act="dashEdit" data-v="tasks" aria-label="Customise tasks and habits" title="Customise">'+ic('sliders',18)+'</button>';
+  var tiles=rfStats([[st+(st===1?' day':' days'),'Streak'],[P.water+' of 8','Water'],[hm(sleepMins(P)),'Sleep']]);
+  return tabBox('Tasks today',done+' of '+total+' tasks done','<span class="bhr-i">'+done+'</span><span class="bhr-d"> of '+total+'</span>',chip,total?tabBar(p,p+' percent of tasks done'):'',acts)+
+    '<div class="sv-body">'+tiles+((L||R)?'<div class="cols"><div class="stack">'+L+'</div><div class="stack">'+R+'</div></div>':'')+insScope(P,'tasks')+'</div>';
 }
 
 /* ---------- study ---------- */
@@ -5394,17 +5467,22 @@ function viewStudy(P){
   var kpis='<div class="kpis"><div class="kp"><span class="lab">Total</span><b>'+dur(tot)+'</b></div><div class="kp"><span class="lab">Per day</span><b>'+dur(tot/7)+'</b></div><div class="kp"><span class="lab">'+(best?'Best · '+(best.d.now?'Today':best.d.lab):'Best day')+'</span><b>'+(best?dur(best.m):'None yet')+'</b></div></div>';
   var aq=avgOf(W,'q'),af=avgOf(W,'f'),nq=W.filter(function(r){return r.q!=null}).length;
   var trend=nq>=2?trendChart(W,aq,af):'<p class="empty">'+ic('trend',24)+'Log two or more days to see your quality and focus trend.</p>';
-  var hasPlan=!!St.plan;
-  return '<div class="view-h sh"><div><h2>Your progress</h2></div>'+
-      '<label class="examchip">'+ic('calendar',16)+'<span>'+E.txt+(E.rev?'<small> · '+E.rev+'</small>':'')+'</span><input class="examin" type="date" data-bs="exam" value="'+esc(St.exam||'')+'" aria-label="Exam date"></label></div>'+
-  '<div class="cols study"><div class="stack">'+
-    '<section class="card s-rings"><div class="card-h">'+hd('target','Today','t-a')+'<button type="button" class="btn ghost sm" data-act="openGoals">'+ic('pen',14)+'Goals</button></div>'+rings+'</section>'+
-    '<section class="card s-week"><div class="card-h">'+hd('bars','This week','t-a')+'</div>'+weekChart(W,St.goalMin+St.pracGoal)+kpis+'</section>'+
-    '<section class="card s-trend"><div class="card-h">'+hd('trend','Quality and focus','t-g')+'</div>'+trend+'</section>'+
+  var hasPlan=!!St.plan,bestLab=best?'Best · '+(best.d.now?'Today':best.d.lab):'Best day';
+  var chip='<label class="examchip">'+ic('calendar',16)+'<span>'+E.txt+(E.rev?'<small> · '+E.rev+'</small>':'')+'</span><input class="examin" type="date" data-bs="exam" value="'+esc(St.exam||'')+'" aria-label="Exam date"></label>';
+  var acts='<button type="button" class="bhr-btn" data-act="openStudyLog">'+ic('plus',17)+'Log study</button>'+
+    '<button type="button" class="bhr-btn" data-act="focusToggle">'+ic(FOCUS.run?'pause':'play',17)+(FOCUS.run?'Pause focus':'Start focus')+'</button>'+
+    '<button type="button" class="bhr-btn ic" data-act="openGoals" aria-label="Study goals" title="Study goals">'+ic('target',18)+'</button>';
+  var tiles=rfStats([[dur(tot),'This week'],[dur(tot/7),'Per day'],[best?dur(best.m):'None yet',bestLab]]);
+  return tabBox('Studied today','Studied '+dur(T.s)+' today, '+pS+' percent of the daily goal',durBig(T.s),chip,St.goalMin?tabBar(pS,pS+' percent of the daily study goal'):'',acts)+
+  '<div class="sv-body">'+tiles+'<div class="cols study"><div class="stack">'+
+    wFocus(P)+
+    tkSec('Today','<button type="button" class="dvt-all" data-act="openGoals">Goals</button>','<div class="tkx-c">'+rings+'</div>','s-rings')+
+    tkSec('This week','','<div class="tkx-c">'+weekChart(W,St.goalMin+St.pracGoal)+'</div>','s-week')+
   '</div><div class="stack">'+
     '<section class="card s-plan'+(hasPlan?' has':' none')+'">'+planCard(St)+'</section>'+
     chaptersCard(St)+
-  '</div></div>'+insScope(P,'study');
+    tkSec('Quality and focus','','<div class="tkx-c">'+trend+'</div>','s-trend')+
+  '</div></div>'+insScope(P,'study')+'</div>';
 }
 
 /* ---------- study plan: parser ---------- */
@@ -5701,10 +5779,16 @@ function resLog(M){return (M.reserve&&M.reserve.log)||[]}
 function resBal(M){return round2(sumAmt(resLog(M)))}
 function resOut(M,f){return sumAmt(resLog(M),function(l){return l.t!=='use'&&(!f||f(l))})}
 function resMonth(M){return sumAmt(resLog(M),function(l){return l.t!=='use'&&inMonth(l)})}
+/* Funds: extra named reserves that work like the General reserve. Their entries carry f = fund id and still count in resLog/resBal, so Left to spend and Total saved stay right. */
+function fundsOf(M){var R=M.reserve;if(!Array.isArray(R.funds))R.funds=[];return R.funds}
+function fundBal(M,f){return round2(sumAmt(resLog(M),function(l){return (l.f||'')===(f||'')}))}
+function fundName(M,f){if(!f)return 'General reserve';var x=fundsOf(M).find(function(y){return y.id===f});return x?x.name:'Fund'}
 function resTry(P,fn){
   var M=moneyOf(P),L=M.reserve.log,snap=JSON.stringify(L),c0=mm(P).cash;
   fn(L);
-  var bal=resBal(M),c1=mm(P).cash,bad=bal<-0.005?'That would take the reserve below zero.':(c1<-0.005&&c1<c0-0.005?'That is more than your balance allows.':'');
+  var bal=resBal(M),c1=mm(P).cash,fbad='',seen={};
+  L.forEach(function(l){var f=l.f||'';if(seen[f]||fbad)return;seen[f]=1;if(fundBal(M,f)<-0.005)fbad='That would take '+(f?fundName(M,f):'the reserve')+' below zero.'});
+  var bad=fbad||(bal<-0.005?'That would take the reserve below zero.':(c1<-0.005&&c1<c0-0.005?'That is more than your balance allows.':''));
   if(bad){L.length=0;JSON.parse(snap).forEach(function(x){L.push(x)})}
   return bad;
 }
@@ -6086,7 +6170,7 @@ function incHistory(P){
   var all=histRows(P).filter(function(r){return r.k==='i'}),lim=UI.incN||20;
   var head='<div class="rf-lh mp-sec"><h3>Income history</h3><span class="hint">'+all.length+(all.length===1?' entry':' entries')+'</span></div>';
   if(!all.length)return head+'<section class="rf-card"><p class="empty">'+ic('dl',24)+'No income yet. Tap Add income to log your first one.</p></section>';
-  return head+rfGroups(all,lim)+(all.length>lim?'<div class="hmore"><button type="button" class="btn ghost sm" data-act="incMore">Show more · '+(all.length-lim)+' left</button></div>':'');
+  return head+rfGroups(all,lim,'sw')+(all.length>lim?'<div class="hmore"><button type="button" class="btn ghost sm" data-act="incMore">Show more · '+(all.length-lim)+' left</button></div>':'');
 }
 function incomeCard(P,m){
   var M=m.M,mo=M.income.filter(inMonth),isFx=function(e){return e.type==='salary'};
@@ -6235,6 +6319,7 @@ function soloOver(P){
   var hero='<section class="bhr" aria-label="Balance"><p class="bhr-l">Balance</p><b class="bhr-v" aria-label="Balance '+inrs(m.cash)+'"><span class="bhr-c">'+(bv.neg?'−':'')+'₹</span><span class="bhr-i">'+bv.i+'</span><span class="bhr-d">.'+bv.d+'</span></b>'+
     '<span class="bhr-chip">'+ic(net<0?'dl':'ul',13).replace('class="ic"','class="ic'+(net<0?' dn':'')+'"')+(net<0?'−':'+')+'₹'+nt.i+' this month</span><div class="bhr-st">'+mxStack(P,m)+'</div></section>'+
     '<div class="bhr-act"><button type="button" class="bhr-btn" data-act="openIncome">'+ic('ul',17)+'Income</button>'+
+    '<button type="button" class="bhr-btn ic" data-act="mPage" data-v="hist" aria-label="History" title="History">'+ic('ud',19)+'</button>'+
     '<button type="button" class="bhr-btn bhr-wd" data-act="openExpense">'+ic('dl',17)+'Expenses</button></div>';
   return '<section class="mx-box" aria-label="Money overview">'+hero+'<div class="mx-body">'+recentCard(P)+catCard(P)+weekCard(P)+'</div></section>';
 }
@@ -6307,16 +6392,17 @@ function rfRow(r,hist){
   var main='<span class="rf-ic dvr-i'+(k==='e'?'':' in')+'">'+ico+'</span><span class="dvr-m rf-t"><b class="nm">'+esc(r.t)+'</b><small>'+sub+'</small>'+(r.note?'<small class="rf-nt">'+esc(r.note)+'</small>':'')+'</span><b class="dvr-a rf-a '+tone+'">'+sign+inr(Math.abs(r.amt))+'</b>';
   var edit=inc?'data-act="editInc" data-id="'+r.id+'"':'data-act="insEdit" data-k="'+HKIND[k][0]+'" data-id="'+r.id+'"'+(k==='s'?' data-g="'+r.g+'"':k==='d'?' data-p="'+r.p+'"':'');
   var armed=UI.hdel===k+r.id,del;
-  if(hist){del=UI.hedit?'<button type="button" class="x dvr-del'+(armed?' arm':'')+'" data-act="hDel" data-k="'+k+'" data-id="'+r.id+'"'+(k==='s'?' data-g="'+r.g+'"':k==='d'?' data-p="'+r.p+'"':'')+' aria-label="'+(armed?'Tap again to delete ':'Delete ')+esc(r.t)+'">'+(armed?'<span>Delete</span>':ic('trash',16))+'</button>':''}
+  if(hist===true){del=UI.hedit?'<button type="button" class="x dvr-del'+(armed?' arm':'')+'" data-act="hDel" data-k="'+k+'" data-id="'+r.id+'"'+(k==='s'?' data-g="'+r.g+'"':k==='d'?' data-p="'+r.p+'"':'')+' aria-label="'+(armed?'Tap again to delete ':'Delete ')+esc(r.t)+'">'+(armed?'<span>Delete</span>':ic('trash',16))+'</button>':''}
+  else if(hist==='sw')del='';
   else del=(k==='e'||inc)?'<button type="button" class="x dvr-del" data-act="'+(inc?'delInc':'delExp')+'" data-id="'+r.id+'" aria-label="Delete '+esc(r.t)+'">'+ic('trash',16)+'</button>':'';
-  if(hist&&!UI.hedit){
+  if((hist===true&&!UI.hedit)||hist==='sw'){
     var opn=UI.expenseOpen&&UI.sheetKind==='hdc'&&UI.hdk===k&&UI.hdi===r.id;
     return '<li class="rf-li dvr-w hsw'+(opn?' open go dir-l':'')+'" data-hk="'+k+'" data-hid="'+r.id+'"'+(k==='s'?' data-hg="'+r.g+'"':k==='d'?' data-hp="'+r.p+'"':'')+'>'+
       '<span class="hsw-a ed" aria-hidden="true"><span class="hsw-t">'+ic('pen',19)+'<b>Edit</b></span></span>'+
       '<span class="hsw-a dl" aria-hidden="true"><span class="hsw-t">'+ic('trash',19)+'<b>Delete</b></span></span>'+
       '<div class="hsw-s"><button type="button" class="dvr rf-main" '+edit+' aria-label="Edit '+esc(r.t)+'">'+main+'</button></div></li>';
   }
-  return '<li class="rf-li dvr-w'+(hist&&UI.hedit?' ed':'')+'"><button type="button" class="dvr rf-main" '+edit+' aria-label="Edit '+esc(r.t)+'">'+main+'</button>'+del+'</li>';
+  return '<li class="rf-li dvr-w'+(hist===true&&UI.hedit?' ed':'')+'"><button type="button" class="dvr rf-main" '+edit+' aria-label="Edit '+esc(r.t)+'">'+main+'</button>'+del+'</li>';
 }
 function rfGroups(rows,lim,hist){
   var out='',last='',open=false;
@@ -6326,8 +6412,8 @@ function rfGroups(rows,lim,hist){
   });
   return out+(open?'</ul>':'');
 }
-function rfBlock(title,rows,lim,more){
-  var body=rows.length?rfGroups(rows,lim):'<section class="rf-card"><p class="empty">'+ic('receipt',24)+'Nothing here yet.</p></section>';
+function rfBlock(title,rows,lim,more,hist){
+  var body=rows.length?rfGroups(rows,lim,hist):'<section class="rf-card"><p class="empty">'+ic('receipt',24)+'Nothing here yet.</p></section>';
   return '<div class="rf-lh"><h3>'+title+'</h3>'+(more?vAll('mPage','hist','transactions'):'')+'</div>'+body;
 }
 function budgetRows(P){
@@ -6416,7 +6502,7 @@ function pageSpent(P,m){
   var sub=h&&h[1]?'than last month':'';
   var hero=rfHero({cls:'spt',lab:'Spent this month',amt:inr(m.spMo),chip:rfChip(m.spMo,h?h[1]:0,false),sub:sub,add:['openExpense','Add expense'],ex:[['n','Last month',inr(h?h[1]:0),'Spent',prevMon()]],bt:'Spending this month'+(top?'<small class="dvb-s">Mostly on '+esc(top)+'</small>':''),body:rfArea(P,'')});
   return mpHead('spent',true)+hero+rfStats([[String(list.length),'Transactions'],[inr(m.spMo/dn),'Avg per day'],[pctTxt(pct),'Budget used']])+
-    rfBlock('All transactions',list,20,list.length>0)+insScope(P,'mspent');
+    rfBlock('All transactions',list,20,list.length>0,'sw')+insScope(P,'mspent');
 }
 function pageLeft(P,m){
   var b=m.base,pct=b?Math.min(100,m.spMo/b*100):0,over=b>0&&m.spMo>b,st=bStat(pct);
@@ -6437,7 +6523,7 @@ function histRows(P){
   var M=moneyOf(P);
   M.income.forEach(function(e){var t=INC[e.type]||INC.other;all.push({k:'i',d:e.d,id:e.id,amt:e.amt,t:e.note||t[0],s:t[0],type:e.type,n:all.length})});
   (M.goals||[]).forEach(function(g){(g.log||[]).forEach(function(l){if(l.seed)return;all.push({k:'s',d:l.d,id:l.id,amt:l.amt,t:g.name,s:l.amt<0?'Taken out':'Saved',g:g.id,icon:g.icon||'piggy',n:all.length})})});
-  resLog(M).forEach(function(l){all.push({k:'r',d:l.d,id:l.id,amt:l.amt,t:'General reserve',s:l.t==='use'?(l.n||'Spent'):l.t==='back'?'Moved to balance':(l.n||'Added from balance'),n:all.length})});
+  resLog(M).forEach(function(l){all.push({k:'r',d:l.d,id:l.id,amt:l.amt,t:fundName(M,l.f),s:l.t==='use'?(l.n||'Spent'):l.t==='back'?'Moved to balance':(l.n||'Added from balance'),n:all.length})});
   (P.people||[]).forEach(function(p){(p.log||[]).forEach(function(e){all.push({k:'d',d:e.d,id:e.id,amt:e.amt,t:p.name,s:e.note||(e.pay?'Payment':e.amt<0?'Borrowed':'Lent'),p:p.id,n:all.length})})});
   all.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:b.n-a.n});
   return all;
@@ -6498,12 +6584,16 @@ function svHero(G,saved,target,gMo,gsv,rb){
     '<div class="bhr-act"><button type="button" class="bhr-btn" data-act="'+(n?'openGsave':'openGnew')+'">'+ic(n?'ul':'plus',17)+(n?'Add money':'New goal')+'</button>'+(n?'<button type="button" class="bhr-btn" data-act="openGnew">'+ic('plus',17)+'New goal</button>':'')+'</div></section>';
 }
 /* General reserve card and its activity */
-function rsvCard(M){
-  var bal=resBal(M),has=resLog(M).length>0;
-  return '<section class="dvt sv-rs" aria-label="General reserve"><div class="dvt-h"><h3>General reserve</h3><b class="rs-v">'+inr(bal)+'</b></div>'+
-    (has?'':'<p class="hint rs-n">Set money aside without a goal.</p>')+
-    '<div class="bhr-act rs-act"><button type="button" class="bhr-btn" data-act="openRsv" data-v="in">'+ic('ul',17)+'Add money</button>'+
-    '<button type="button" class="bhr-btn"'+(bal>0?'':' disabled')+' data-act="openRsv" data-v="use">'+ic('dl',17)+'Use money</button></div></section>';
+function rsvRows(M){
+  var rows=[null].concat(fundsOf(M)),li=rows.map(function(F,i){
+    var f=F?F.id:'',bal=fundBal(M,f),nm=F?esc(F.name):'General';
+    var tile='<span class="dvr-i svg-i" style="--tc:'+DVT[i%DVT.length]+'" aria-hidden="true">'+ic(F?F.icon||'piggy':'shield',20)+'</span>',
+      main=tile+'<span class="dvr-m"><b class="nm">'+nm+'</b><small>'+(F?'Fund':'No goal')+'</small></span><b class="dvr-a">'+inr(bal)+'</b>';
+    return '<li class="svg-w rs-w">'+(F?'<button type="button" class="dvr svg-r" data-act="openFedit" data-id="'+F.id+'" aria-label="'+nm+', '+inrs(bal)+'. Edit fund">'+main+'</button>':'<div class="dvr svg-r">'+main+'</div>')+
+      '<button type="button" class="dvr-sh svg-add rs-b" data-act="openRsv" data-v="in" data-f="'+f+'" aria-label="Add money to '+nm+'">'+ic('plus',17)+'</button>'+
+      '<button type="button" class="dvr-sh svg-add rs-b" data-act="openRsv" data-v="use" data-f="'+f+'"'+(bal>0?'':' disabled')+' aria-label="Use money from '+nm+'">'+ic('dl',17)+'</button></li>';
+  }).join('');
+  return '<section class="dvt sv-rs" aria-label="Reserves"><div class="dvt-h"><h3>Reserves</h3><button type="button" class="dvt-all" data-act="openFnew">'+ic('plus',14)+'New fund</button></div><ul class="dvtl">'+li+'</ul></section>';
 }
 function rsvEntries(M){
   var all=resLog(M).map(function(l,i){return {l:l,i:i}});
@@ -6512,7 +6602,7 @@ function rsvEntries(M){
   var on=!!UI.rsAll,show=on?all:all.slice(0,5);
   var li=show.map(function(r){
     var l=r.l,out=l.amt<0,ttl=l.t==='use'?(l.n||'Spent'):l.t==='back'?(l.n||'Moved to balance'):(l.n||'Added from balance');
-    return '<li><button type="button" class="dvr" data-act="rsvEdit" data-id="'+l.id+'"><span class="dvr-i'+(out?'':' in')+'" aria-hidden="true">'+ic(l.t==='in'?'ul':l.t==='back'?'wallet':'dl',19)+'</span><span class="dvr-m"><b class="nm">'+esc(ttl)+'</b><small>'+(l.t==='use'&&l.n?'Spent · ':'')+shortD(l.d)+'</small></span><b class="dvr-a '+(out?'neg':'pos')+'">'+(out?'−':'+')+inr(Math.abs(l.amt))+'</b></button></li>';
+    return '<li><button type="button" class="dvr" data-act="rsvEdit" data-id="'+l.id+'"><span class="dvr-i'+(out?'':' in')+'" aria-hidden="true">'+ic(l.t==='in'?'ul':l.t==='back'?'wallet':'dl',19)+'</span><span class="dvr-m"><b class="nm">'+esc(ttl)+'</b><small>'+(l.f?esc(fundName(M,l.f))+' · ':'')+(l.t==='use'&&l.n?'Spent · ':'')+shortD(l.d)+'</small></span><b class="dvr-a '+(out?'neg':'pos')+'">'+(out?'−':'+')+inr(Math.abs(l.amt))+'</b></button></li>';
   }).join('');
   return '<section class="dvt m-svr sv-ra" aria-label="Reserve activity"><div class="dvt-h"><h3>Reserve activity</h3>'+(all.length>5?'<button type="button" class="dvt-all" data-act="rsvAll">'+(on?'Show less':'See all')+ic('arrow',14)+'</button>':'')+'</div><ul class="dvtl">'+li+'</ul></section>';
 }
@@ -6526,15 +6616,16 @@ function svGoalList(G){
   return '<section class="dvt sv-g" aria-label="Goals"><div class="dvt-h"><h3>Goals</h3></div><ul class="dvtl">'+li+'</ul></section>';
 }
 function svEmpty(){
-  return '<section class="dvb sv-e" aria-label="Start a goal"><h3 class="dvb-t">Start a goal</h3><div class="tpls">'+GTPL.map(function(t){return '<button type="button" class="chip" data-act="openGnew" data-n="'+esc(t[0])+'" data-i="'+t[1]+'" data-t="'+t[2]+'">'+ic(t[1],15)+esc(t[0])+'</button>'}).join('')+'</div></section>';
+  return '<section class="dvt sv-e" aria-label="Start a goal"><div class="dvt-h"><h3>Goals</h3></div><div class="sv-ec"><span class="sv-et">Start a goal</span><div class="tpls">'+GTPL.map(function(t){return '<button type="button" class="chip" data-act="openGnew" data-n="'+esc(t[0])+'" data-i="'+t[1]+'" data-t="'+t[2]+'">'+ic(t[1],15)+esc(t[0])+'</button>'}).join('')+'</div></div></section>';
 }
 function soloSave(P){
   var M=moneyOf(P),G=M.goals,gsv=G.reduce(function(a,g){return a+gSaved(g)},0),target=G.reduce(function(a,g){return a+g.target},0),rb=resBal(M),saved=round2(gsv+rb);
   var gMo=G.reduce(function(a,g){return a+sumAmt(g.log,inMonth)},0)+resMonth(M),left=Math.max(0,round2(target-gsv));
-  var hero=svHero(G,saved,target,gMo,gsv,rb),rs=rsvCard(M),ra=rsvEntries(M);
-  if(!G.length)return hero+'<div class="sv-body">'+rs+svEmpty()+ra+'</div>';
-  return hero+'<div class="sv-body">'+rfStats([[inr(left),'Still to save'],[inr(gMo),'This month'],[String(G.length),G.length===1?'Goal':'Goals']])+rs+svGoalList(G)+svEntries(G)+ra+
-    '<section class="dvb sv-gw" aria-label="Savings growth"><h3 class="dvb-t">Growth</h3>'+lineChart(growthOf(G),'Savings growth')+'</section>'+insScope(P,'save')+'</div>';
+  var hero=svHero(G,saved,target,gMo,gsv,rb),rs=rsvRows(M),ra=rsvEntries(M);
+  var tiles=rfStats([[inr(left),'Still to save'],[inr(gMo),'This month'],[String(G.length),G.length===1?'Goal':'Goals']]);
+  if(!G.length)return hero+'<div class="sv-body">'+tiles+rs+svEmpty()+ra+'</div>';
+  return hero+'<div class="sv-body">'+tiles+rs+svGoalList(G)+svEntries(G)+ra+
+    '<section class="dvt sv-gw" aria-label="Savings growth"><div class="dvt-h"><h3>Growth</h3></div><div class="sv-gc">'+lineChart(growthOf(G),'Savings growth')+'</div></section>'+insScope(P,'save')+'</div>';
 }
 function viewSolo(P){
   return soloOver(P);
@@ -6723,14 +6814,14 @@ function gsaveSheet(P){
     body:'<fieldset><legend class="lab">Goal</legend><div class="chips" data-chips="gid">'+goals+'</div></fieldset>'+amtField('gamt','gamt','Amount')+quickAmts('gamt')+'<p class="hint">Your cash: '+inrs(mm(P).cash)+'</p>',foot:sheetFoot('Add money')});
 }
 function rsvSheet(P){
-  var m=mm(P);
-  return shell({form:'rsv',icon:'shield',tone:'t-g',title:'Add to reserve',sub:'Moves money from your balance into savings.',err:true,
+  var m=mm(P),nm=UI.rf?esc(fundName(moneyOf(P),UI.rf)):'';
+  return shell({form:'rsv',icon:'shield',tone:'t-g',title:'Add to '+(nm||'reserve'),sub:'Moves money from your balance into savings.',err:true,
     body:amtField('ramt','ramt','Amount')+quickAmts('ramt')+'<p class="hint">Available: '+inrs(m.cash)+'</p>',foot:sheetFoot('Add money')});
 }
 function rsvUseSheet(P){
-  var bal=resBal(moneyOf(P)),k=UI.rkind==='back'?'back':'use';
+  var M0=moneyOf(P),bal=fundBal(M0,UI.rf),k=UI.rkind==='back'?'back':'use',fnm=UI.rf?esc(fundName(M0,UI.rf)):'Reserve';
   var kinds=[['use','Spent'],['back','Back to balance']].map(function(x){return '<button type="button" class="chip'+(k===x[0]?' on':'')+'" data-act="chip" data-k="rkind" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('');
-  return shell({form:'rsvuse',icon:'dl',tone:'t-a',title:'Use money',sub:'Reserve: '+inrs(bal),err:true,
+  return shell({form:'rsvuse',icon:'dl',tone:'t-a',title:UI.rf?'Use from '+fnm:'Use money',sub:fnm+': '+inrs(bal),err:true,
     body:'<fieldset><legend class="lab">What happened</legend><div class="chips" data-chips="rkind">'+kinds+'</div></fieldset>'+amtField('ramt','ramt','Amount')+
       '<div class="field"><label class="lab" for="rnote">Note</label><input class="in" id="rnote" autocomplete="off" data-ui="rnote" placeholder="What was it for?" value="'+esc(UI.rnote||'')+'"></div>'+
       '<div class="field"><label class="lab" for="rdate">Date</label><input class="in" type="date" id="rdate" data-ui="rdate" max="'+TODAY+'" value="'+esc(UI.rdate||TODAY)+'"></div>',foot:sheetFoot('Save')});
@@ -6746,10 +6837,21 @@ function hdcSheet(P){
     body:'<div class="hdc"><span class="rf-ic dvr-i'+(k==='e'?'':' in')+'">'+ico+'</span><span class="dvr-m rf-t"><b class="nm">'+esc(r.t)+'</b><small>'+sub+'</small></span><b class="dvr-a rf-a '+tone+'">'+sign+inr(Math.abs(r.amt))+'</b></div>',
     foot:slideFoot({label:'Cancel',act:'closeExpense'},{label:'Delete',act:'hSwDel'})});
 }
+function fnewSheet(P){
+  var M=moneyOf(P),ed=UI.fedit?fundsOf(M).find(function(x){return x.id===UI.fedit}):null;
+  var icons=GICONS.map(function(n){return '<button type="button" class="dur '+(UI.ficon===n?'on':'')+'" data-act="chip" data-k="ficon" data-v="'+n+'" aria-label="'+n+'">'+ic(n,20)+'</button>'}).join('');
+  var can=!!ed&&!resLog(M).some(function(l){return l.f===ed.id});
+  var foot=ed?(can?delRow('delFund','Remove fund'):'')+slideFoot({label:'Cancel',act:'closeExpense'},{label:'Save',type:'submit'}):sheetFoot('Create');
+  return shell({form:'fnew',icon:ed?'pen':'piggy',tone:'t-g',title:ed?'Edit fund':'New fund',sub:ed?esc(ed.name)+' · '+inrs(fundBal(M,ed.id)):'Set money aside for one purpose, like the General reserve.',err:true,
+    body:'<div class="field"><label class="lab" for="fname">Fund name</label><input class="in" id="fname" autocomplete="off" maxlength="24" data-ui="fname" placeholder="Name your fund" value="'+esc(UI.fname||'')+'"></div>'+
+      '<fieldset><legend class="lab">Icon</legend><div class="gpre five" data-chips="ficon">'+icons+'</div></fieldset>'+
+      (ed&&!can?'<p class="hint">A fund with activity can be renamed but not removed.</p>':''),foot:foot});
+}
 function rsvEntSheet(P){
   var M=moneyOf(P),l=resLog(M).find(function(x){return x.id===UI.rid});if(!l)return '';
-  var ttl=l.t==='use'?'Spent from reserve':l.t==='back'?'Moved to balance':'Added to reserve';
-  return shell({form:'rsvent',icon:'pen',tone:'t-g',title:ttl,sub:'Reserve: '+inrs(resBal(M)),err:true,
+  var fx=l.f?esc(fundName(M,l.f)):'reserve';
+  var ttl=l.t==='use'?'Spent from '+fx:l.t==='back'?'Moved to balance':'Added to '+fx;
+  return shell({form:'rsvent',icon:'pen',tone:'t-g',title:ttl,sub:(l.f?fx:'Reserve')+': '+inrs(fundBal(M,l.f||'')),err:true,
     body:amtField('ramt','ramt','Amount')+'<div class="field"><label class="lab" for="rnote">Note</label><input class="in" id="rnote" autocomplete="off" data-ui="rnote" placeholder="What was it for?" value="'+esc(UI.rnote||'')+'"></div>'+
       '<div class="field"><label class="lab" for="rdate">Date</label><input class="in" type="date" id="rdate" data-ui="rdate" max="'+TODAY+'" value="'+esc(UI.rdate||TODAY)+'"></div>',
     foot:delRow('delRsv','Delete entry')+slideFoot({label:'Cancel',act:'closeExpense'},{label:'Save',type:'submit'})});
@@ -6789,7 +6891,7 @@ function mxSpinTo(i,ms){if(!document.getElementById('mxStack'))return;var r=Math
 function moneySheets(P){
   if(!UI.expenseOpen)return '';
   var k=UI.sheetKind;
-  return k==='expense'?expenseSheet(P,BY):k==='income'?incomeSheet(P):k==='salary'?salarySheet(P):k==='salrecv'?salRecvSheet(P):k==='inccats'?incCatSheet(P):k==='budget'?budgetSheet(P):k==='pot'?potSheet(P):k==='gsave'?gsaveSheet(P):k==='gnew'?gnewSheet(P):k==='ghist'?ghistSheet(P):k==='gent'?gentSheet(P):k==='rsv'?rsvSheet(P):k==='rsvuse'?rsvUseSheet(P):k==='rsvent'?rsvEntSheet(P):k==='etx'?etxSheet(P):k==='hdc'?hdcSheet(P):'';
+  return k==='expense'?expenseSheet(P,BY):k==='income'?incomeSheet(P):k==='salary'?salarySheet(P):k==='salrecv'?salRecvSheet(P):k==='inccats'?incCatSheet(P):k==='budget'?budgetSheet(P):k==='pot'?potSheet(P):k==='gsave'?gsaveSheet(P):k==='gnew'?gnewSheet(P):k==='ghist'?ghistSheet(P):k==='gent'?gentSheet(P):k==='rsv'?rsvSheet(P):k==='rsvuse'?rsvUseSheet(P):k==='rsvent'?rsvEntSheet(P):k==='fnew'?fnewSheet(P):k==='etx'?etxSheet(P):k==='hdc'?hdcSheet(P):'';
 }
 var MPAGES=['inc','left','spent','cats','budget'];
 function mpPager(P,m,mp){
@@ -7127,22 +7229,39 @@ function epersonSheet(P){
 function peopleSheets(P){
   if(!UI.expenseOpen)return '';
   var k=UI.sheetKind;
-  return k==='dc'?dcSheet(P):k==='share'?shareSheet(P):k==='repay'?repaySheet(P):k==='hist'?histSheet(P):k==='etx'?etxSheet(P):k==='eperson'?epersonSheet(P):k==='gsave'?gsaveSheet(P):k==='gnew'?gnewSheet(P):k==='ghist'?ghistSheet(P):k==='gent'?gentSheet(P):k==='rsv'?rsvSheet(P):k==='rsvuse'?rsvUseSheet(P):k==='rsvent'?rsvEntSheet(P):'';
+  return k==='dc'?dcSheet(P):k==='share'?shareSheet(P):k==='repay'?repaySheet(P):k==='hist'?histSheet(P):k==='etx'?etxSheet(P):k==='eperson'?epersonSheet(P):k==='gsave'?gsaveSheet(P):k==='gnew'?gnewSheet(P):k==='ghist'?ghistSheet(P):k==='gent'?gentSheet(P):k==='rsv'?rsvSheet(P):k==='rsvuse'?rsvUseSheet(P):k==='rsvent'?rsvEntSheet(P):k==='fnew'?fnewSheet(P):k==='hdc'?hdcSheet(P):'';
 }
 
 
 /* ---------- journal ---------- */
 var MOODS=['Low','Meh','Okay','Good','Great'];
+function jStreak(P){
+  var set={};P.journal.forEach(function(j){set[j.d]=1});
+  var d=new Date(TODAY+'T00:00:00'),n=0;
+  if(!set[iso(d)])d.setDate(d.getDate()-1);
+  while(set[iso(d)]){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
 function viewJournal(P){
   var todayE=P.journal.find(function(j){return j.d===TODAY});
   var val=UI.jt!=null?UI.jt:(todayE?todayE.text:'');
   var past=P.journal.slice().sort(function(a,b){return a.d<b.d?1:-1});
   var words=val.trim()?val.trim().split(/\s+/).length:0;
-  return '<div class="view-h"><h2>What happened, what is next</h2></div>'+
-  '<div class="cols"><form class="card" data-form="journal" novalidate><div class="card-h">'+hd('pen','Today’s entry','t-a')+'<span class="hint sl t-r">'+ic('m'+P.mood,16)+'Feeling '+MOODS[P.mood-1].toLowerCase()+'</span></div>'+
-    '<div class="form"><div class="field"><label class="vh" for="jt">Journal entry</label><textarea class="in" id="jt" rows="8" data-ui="jt" placeholder="Write a few honest lines.">'+esc(val)+'</textarea></div>'+
-    '<div class="row" style="justify-content:space-between;align-items:center"><span class="hint" id="wc">'+words+' words</span><button class="btn" type="submit">'+ic('save',16)+'Save entry</button></div></div></form>'+
-  '<section class="card" style="align-self:start">'+hd('book','Past entries','t-s')+''+(past.length?past.slice(0,UI.jn||20).map(function(j){return '<div class="entry"><span class="lab">'+(j.d===TODAY?'Today':new Date(j.d+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'}))+'</span><p>'+esc(j.text)+'</p></div>'}).join('')+(past.length>(UI.jn||20)?'<div class="hmore"><button type="button" class="btn ghost sm" data-act="jMore">View all entries · '+(past.length-(UI.jn||20))+' more</button></div>':''):'<p class="empty">'+ic('book',24)+'Nothing saved yet. Your entries will show up here.</p>')+'</section></div>';
+  var dt=new Date(TODAY+'T00:00:00'),st=jStreak(P),ym=TODAY.slice(0,7),mo=P.journal.filter(function(j){return j.d.slice(0,7)===ym}).length;
+  var chip='<span class="bhr-chip">'+ic('m'+P.mood,14)+'Feeling '+MOODS[P.mood-1].toLowerCase()+' · '+(todayE?'written today':'not written yet')+'</span>';
+  var acts='<button type="button" class="bhr-btn" data-act="jWrite">'+ic('pen',17)+'Write</button>'+
+    '<button type="button" class="bhr-btn" data-act="jPast">'+ic('book',17)+'Past entries</button>';
+  var tiles=rfStats([[String(P.journal.length),P.journal.length===1?'Entry':'Entries'],[String(mo),'This month'],[st+(st===1?' day':' days'),'Streak']]);
+  var lim=UI.jn||20;
+  var rows=past.length?'<ul class="dvtl tkx-j">'+past.slice(0,lim).map(function(j){return '<li class="tkx-jr"><span class="lab">'+(j.d===TODAY?'Today':new Date(j.d+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'}))+'</span><p>'+esc(j.text)+'</p></li>'}).join('')+'</ul>'+
+    (past.length>lim?'<div class="hmore"><button type="button" class="btn ghost sm" data-act="jMore">View all entries · '+(past.length-lim)+' more</button></div>':''):
+    '<p class="empty">'+ic('book',24)+'Nothing saved yet. Your entries will show up here.</p>';
+  return tabBox(dt.toLocaleDateString('en-IN',{weekday:'long'}),dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}),
+      '<span class="bhr-i">'+dt.getDate()+'</span><span class="bhr-d"> '+dt.toLocaleDateString('en-IN',{month:'short'})+'</span>',chip,'',acts)+
+    '<div class="sv-body">'+tiles+
+    tkSec('Today’s entry','','<form class="tkx-c tkx-jf" data-form="journal" novalidate><div class="field"><label class="vh" for="jt">Journal entry</label><textarea class="in" id="jt" rows="7" data-ui="jt" placeholder="Write a few honest lines.">'+esc(val)+'</textarea></div>'+
+      '<div class="row" style="justify-content:space-between;align-items:center"><span class="hint" id="wc">'+words+' words</span><button class="btn" type="submit">'+ic('save',16)+'Save entry</button></div></form>','tk-today')+
+    tkSec('Past entries',past.length?tkNote(String(past.length)):'',rows,'tk-past')+'</div>';
 }
 
 /* ---------- events ---------- */
@@ -7256,6 +7375,9 @@ var ACT={
   delTask:function(b){var P=cur(),t=P.tasks.find(function(x){return x.id===b.dataset.id});P.tasks=P.tasks.filter(function(x){return x.id!==b.dataset.id});toast('Task deleted');render()},
   water:function(b){var P=cur(),n=+b.dataset.n;P.water=P.water===n?n-1:n;render()},
   mood:function(b){cur().mood=+b.dataset.n;render()},
+  tkAdd:function(){var i=$('#taskName');if(!i)return;try{i.scrollIntoView({block:'center',behavior:calmMotion()?'auto':'smooth'})}catch(e){}setTimeout(function(){i.focus({preventScroll:true})},calmMotion()?0:380)},
+  jWrite:function(){var i=$('#jt');if(!i)return;try{i.scrollIntoView({block:'center',behavior:calmMotion()?'auto':'smooth'})}catch(e){}setTimeout(function(){i.focus({preventScroll:true})},calmMotion()?0:380)},
+  jPast:function(){var i=$('.tk-past');if(i)try{i.scrollIntoView({block:'start',behavior:calmMotion()?'auto':'smooth'})}catch(e){}},
   focusLen:function(b){FOCUS.len=+b.dataset.m;FOCUS.left=FOCUS.len*60;FOCUS.run=false;render()},
   focusToggle:function(){FOCUS.run=!FOCUS.run;render()},
   focusReset:function(){FOCUS.run=false;FOCUS.left=FOCUS.len*60;render()},
@@ -7459,14 +7581,26 @@ var ACT={
   svAll:function(){UI.svAll=!UI.svAll;render()},
   rsvAll:function(){UI.rsAll=!UI.rsAll;render()},
   openRsv:function(b){
-    var k=b&&b.dataset&&b.dataset.v==='use'?'use':'in';UI.ramt='';
+    var k=b&&b.dataset&&b.dataset.v==='use'?'use':'in';UI.ramt='';UI.rf=(b&&b.dataset&&b.dataset.f)||'';
     if(k==='in'){openSh('rsv','ramt');return}
-    if(!(resBal(moneyOf(cur()))>0))return;
+    if(!(fundBal(moneyOf(cur()),UI.rf)>0))return;
     UI.rkind='use';UI.rnote='';UI.rdate=TODAY;openSh('rsvuse','ramt');
   },
   rsvEdit:function(b){
     var l=resLog(moneyOf(cur())).find(function(x){return x.id===b.dataset.id});if(!l)return;
     UI.rid=l.id;UI.ramt=String(Math.abs(l.amt));UI.rnote=l.n||'';UI.rdate=l.d;UI.cdel=false;openSh('rsvent','ramt');
+  },
+  openFnew:function(){UI.fedit=null;UI.fname='';UI.ficon='piggy';UI.cdel=false;openSh('fnew','fname')},
+  openFedit:function(b){
+    var F=fundsOf(moneyOf(cur())).find(function(x){return x.id===b.dataset.id});if(!F)return;
+    UI.fedit=F.id;UI.fname=F.name;UI.ficon=F.icon||'piggy';UI.cdel=false;openSh('fnew','fname');
+  },
+  delFund:function(b){
+    if(!UI.cdel){UI.cdel=true;b.lastChild.textContent='Tap again to remove';b.classList.add('arm');return}
+    var M=moneyOf(cur()),id=UI.fedit,F=fundsOf(M);UI.cdel=false;
+    if(resLog(M).some(function(l){return l.f===id})){UI.err='This fund has activity, so it can’t be removed.';render();return}
+    var i=F.findIndex(function(x){return x.id===id});if(i>=0)F.splice(i,1);
+    UI.fedit=null;UI.err='';UI.expenseOpen=false;toast('Fund removed');render();
   },
   delRsv:function(b){
     if(!UI.cdel){UI.cdel=true;b.lastChild.textContent='Tap again to delete';b.classList.add('arm');return}
@@ -7585,13 +7719,15 @@ var FORMS={
   rsv:function(){
     var P=cur(),M=moneyOf(P),a=num(UI.ramt),cash=mm(P).cash;
     if(!(a>0)||a>cash){UI.err=!(a>0)?'Enter the amount to move, for example 2000.':'That is more than the '+inrs(cash)+' available.';render();var i=$('#ramt');if(i)i.focus();return}
-    M.reserve.log.push({id:uid(),d:TODAY,amt:round2(a),t:'in'});UI.err='';UI.expenseOpen=false;toast(inr(a)+' added to reserve');render();
+    var en={id:uid(),d:TODAY,amt:round2(a),t:'in'};if(UI.rf)en.f=UI.rf;
+    M.reserve.log.push(en);UI.err='';UI.expenseOpen=false;toast(inr(a)+' added to '+(UI.rf?fundName(M,UI.rf):'reserve'));render();
   },
   rsvuse:function(){
-    var P=cur(),M=moneyOf(P),a=num(UI.ramt),bal=resBal(M),k=UI.rkind==='back'?'back':'use',d=UI.rdate||TODAY,n=(UI.rnote||'').trim();
-    if(!(a>0)||a>bal){UI.err=!(a>0)?'Enter the amount, for example 500.':'That is more than the '+inrs(bal)+' in your reserve.';render();var i=$('#ramt');if(i)i.focus();return}
+    var P=cur(),M=moneyOf(P),a=num(UI.ramt),bal=fundBal(M,UI.rf),k=UI.rkind==='back'?'back':'use',d=UI.rdate||TODAY,n=(UI.rnote||'').trim();
+    if(!(a>0)||a>bal){UI.err=!(a>0)?'Enter the amount, for example 500.':'That is more than the '+inrs(bal)+' in '+(UI.rf?fundName(M,UI.rf):'your reserve')+'.';render();var i=$('#ramt');if(i)i.focus();return}
     if(d>TODAY){UI.err='Pick today or an earlier date.';render();return}
-    M.reserve.log.push({id:uid(),d:d,amt:-round2(a),t:k,n:n});UI.err='';UI.expenseOpen=false;toast(k==='use'?inr(a)+' used from reserve':inr(a)+' moved back to balance');render();
+    var eu={id:uid(),d:d,amt:-round2(a),t:k,n:n};if(UI.rf)eu.f=UI.rf;
+    M.reserve.log.push(eu);UI.err='';UI.expenseOpen=false;toast(k==='use'?inr(a)+' used from '+(UI.rf?fundName(M,UI.rf):'reserve'):inr(a)+' moved back to balance');render();
   },
   rsvent:function(){
     var P=cur(),a=num(UI.ramt),d=UI.rdate||TODAY,n=(UI.rnote||'').trim(),id=UI.rid;
@@ -7600,6 +7736,14 @@ var FORMS={
     var bad=resTry(P,function(L){var l=L.find(function(x){return x.id===id});if(!l)return;l.amt=(l.amt<0?-1:1)*round2(a);l.d=d;l.n=n});
     if(bad){UI.err=bad;render();return}
     UI.err='';UI.expenseOpen=false;toast('Entry updated');render();
+  },
+  fnew:function(){
+    var P=cur(),M=moneyOf(P),n=(UI.fname||'').trim().slice(0,24);
+    if(!n){UI.err='Give the fund a name.';render();var i=$('#fname');if(i)i.focus();return}
+    var F=fundsOf(M),ed=UI.fedit&&F.find(function(x){return x.id===UI.fedit});
+    if(n.toLowerCase()==='general reserve'||F.some(function(x){return x!==ed&&x.name.toLowerCase()===n.toLowerCase()})){UI.err='You already have a fund with that name.';render();return}
+    if(ed){ed.name=n;ed.icon=UI.ficon||ed.icon;toast('Fund updated · '+n)}else{F.push({id:uid(),name:n,icon:UI.ficon||'piggy'});toast('Fund created · '+n)}
+    UI.fedit=null;UI.err='';UI.expenseOpen=false;render();
   },
   gnew:function(){
     var P=cur(),n=(UI.gname||'').trim(),t=num(UI.gtarget);
