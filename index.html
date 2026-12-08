@@ -6,7 +6,7 @@
 <title>velnix</title>
 <meta name="description" content="velnix: your money, daily routine and study in one calm place.">
 <meta name="theme-color" content="#DDE9E2">
-<script>(function(){var B="332e90508a";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var B="d873042e68";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
 <meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -1907,7 +1907,9 @@ html.lt *,html.lt *::before,html.lt *::after{transition:background-color .5s eas
 html:root[data-skin] .dvtl .dvr-sh{padding:0;width:36px;min-height:36px;justify-content:center;border:0;background:var(--mhc);margin-right:10px}html:root[data-skin] .dvtl .dvr-sh span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hist-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .hist-btns .btn{width:100%;margin:0;justify-content:center}
-.sh-prev{display:grid;place-items:center;min-height:180px}
+.sh-prev{display:block;text-align:center}
+.sh-prev .sh-img{margin:0 auto}
+.sh-prev .sh-load{min-height:180px;display:grid;place-items:center;margin:0}
 .sh-img{display:block;width:100%;max-width:380px;height:auto;border-radius:18px;box-shadow:0 14px 34px -18px rgba(0,0,0,.45)}
 .sh-load{margin:40px 0}
 .sh-msg{margin-top:14px;border:1px solid var(--soft);border-radius:14px;background:var(--surface-2);padding:10px 14px}
@@ -3015,6 +3017,10 @@ html:root[data-skin] .cols.study .card{border-radius:22px;box-shadow:0 1px 2px r
 html:root[data-skin] .cols.study .card .hico{display:none}
 html:root[data-skin] .cols.study .card .card-h h3.hd{font-size:1.1rem}
 @media (min-width:900px){html:root[data-skin] .sv-body{max-width:868px;margin-left:auto;margin-right:auto}}
+/* Debts: shared bill lists every active entry; settled ones leave it only when confirmed */
+.sh-note{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px 10px 14px;border-radius:16px;background:var(--mhc,#EAF2EC);font-size:.86rem;font-weight:600}
+.sh-note .btn{flex:none}
+.shr-l{margin-top:4px}
 </style>
 <style>
 html,body{margin:0;padding:0}
@@ -7049,6 +7055,33 @@ function repaySheet(P){
 }
 /* ---------- share a bill or reminder for a debt entry (image for WhatsApp, plus the same words as text) ---------- */
 function longD(d){return d?new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):''}
+/* Share list: every entry that is still active. Payments settle the oldest entries first.
+   Settled entries stay in history; they only leave the shared bill when you confirm (e.shk marks "kept on the bill"). */
+function shareItems(p,all){
+  var q=[],recs=[];
+  (p.log||[]).forEach(function(e){
+    var s=e.amt>0?1:-1,a=Math.abs(e.amt),rec=null;
+    if(!e.pay){rec={e:e,full:a,left:a,s:s};recs.push(rec)}
+    while(a>0.004&&q.length&&q[0].s!==s){
+      var t=q[0],u=Math.min(t.left,a);t.left=round2(t.left-u);a=round2(a-u);if(rec)rec.left=round2(rec.left-u);
+      if(t.left<=0.004)q.shift();
+    }
+    if(rec&&rec.left>0.004)q.push(rec);
+  });
+  var sg=p.bal>0?1:p.bal<0?-1:0,tot=0,i;
+  q.forEach(function(r){tot=round2(tot+r.left)});
+  if(!sg){q.forEach(function(r){r.left=0});q=[]}
+  else{
+    if(q.length&&q[0].s!==sg){q.forEach(function(r){r.left=0});q=[];tot=0}
+    var diff=round2(Math.abs(p.bal)-tot);
+    if(diff>0.004){var r0={e:null,full:diff,left:diff,s:sg};q.unshift(r0);recs.unshift(r0)}
+    else if(diff<-0.004){var cut=-diff;for(i=0;i<q.length&&cut>0.004;i++){var u2=Math.min(q[i].left,cut);q[i].left=round2(q[i].left-u2);cut=round2(cut-u2)}}
+  }
+  return recs.map(function(r){
+    var st=r.left<=0.004?'done':r.left<r.full-0.004?'part':'open';
+    return {id:r.e?r.e.id:'',d:r.e?r.e.d:'',n:r.e?(r.e.note||'Entry'):'Earlier balance',st:st,full:r.s*r.full,a:r.s*(st==='done'?r.full:r.left),keep:!!(r.e&&r.e.shk)};
+  }).filter(function(x){return all||x.st!=='done'||x.keep});
+}
 function billOf(P,p,e){
   var b={me:(P.name||'Me').trim(),who:p.name,bal:round2(p.bal),note:'',date:TODAY,due:'',ref:'',kind:'',amt:0,entry:!!e,entries:[]};
   if(e){
@@ -7057,7 +7090,7 @@ function billOf(P,p,e){
   }else{
     b.amt=Math.abs(p.bal);b.due=p.due||'';b.ref=String(p.id||'').slice(0,5).toUpperCase();
     b.kind=p.bal>0?'remind':p.bal<0?'owe':'settled';
-    b.entries=p.log.slice(-4).reverse().map(function(x){return {d:x.d,n:x.note||(x.pay?'Payment':'Entry'),a:x.amt}});
+    b.entries=shareItems(p);
   }
   return b;
 }
@@ -7097,7 +7130,13 @@ function billText(b){
   if(b.entry)L.push('Date: '+longD(b.date));
   if(b.due&&(b.kind==='remind'||b.kind==='owe'))L.push('Due by: '+longD(b.due));
   if(b.entry&&b.kind!=='settled'){var lf=billLeft(b);L.push(lf==='Settled'?'Now fully settled.':(b.kind==='remind'||b.kind==='paidme'?'Total still due: ':'Total still owed: ')+lf)}
-  if(!b.entry&&b.entries.length){L.push('','Recent entries:');b.entries.forEach(function(x){L.push('• '+shortD(x.d)+' · '+x.n+' · '+(x.a>0?'+':'−')+inr(Math.abs(x.a)))})}
+  if(!b.entry&&b.entries.length){
+    L.push('',b.entries.some(function(x){return x.st!=='done'})?'Active entries:':'Entries:');
+    b.entries.forEach(function(x){
+      var am=x.st==='done'?'Settled':(x.a>0?'+':'−')+inr(Math.abs(x.a))+(x.st==='part'?' left of '+inr(Math.abs(x.full)):'');
+      L.push('• '+(x.d?shortD(x.d)+' · ':'')+x.n+' · '+am);
+    });
+  }
   if(b.kind==='remind')L.push('','Please pay when you can. Thank you!');
   L.push('','_Sent from velnix · Bill VX-'+b.ref+'_');
   return L.join('\n');
@@ -7145,12 +7184,18 @@ function paintBill(b,cv,draw,H){
     y+=h;
   });
   if(b.entries.length){
-    y+=46;if(draw){font('700',30);c.fillStyle=GR;c.fillText('RECENT ENTRIES',X,y)}
+    y+=46;if(draw){font('700',30);c.fillStyle=GR;c.fillText(b.entries.some(function(x){return x.st!=='done'})?'ACTIVE ENTRIES':'ENTRIES',X,y)}
     y+=22;
     b.entries.forEach(function(x){
-      font('600',32);var nm=wrapTxt(c,shortD(x.d)+' · '+x.n,IW-250,1)[0];
-      if(draw){c.fillStyle=DK;c.textAlign='left';c.fillText(nm,X,y+54);font('800',32);c.fillStyle=x.a>0?'#2F8F5B':'#C0392B';c.textAlign='right';c.fillText((x.a>0?'+':'−')+inr(Math.abs(x.a)),W-X,y+54);c.textAlign='left'}
-      y+=72;
+      var done=x.st==='done',part=x.st==='part';
+      font('600',32);var nm=wrapTxt(c,(x.d?shortD(x.d)+' · ':'')+x.n,IW-250,1)[0];
+      var am=done?'Settled':(x.a>0?'+':'−')+inr(Math.abs(x.a));
+      if(draw){
+        c.fillStyle=done?GR:DK;c.textAlign='left';c.fillText(nm,X,y+54);
+        font('800',32);c.fillStyle=done?GR:(x.a>0?'#2F8F5B':'#C0392B');c.textAlign='right';c.fillText(am,W-X,y+54);c.textAlign='left';
+        if(part){font('600',26);c.fillStyle=GR;c.fillText('of '+inr(Math.abs(x.full))+' · '+inr(Math.abs(x.full)-Math.abs(x.a))+' paid',X,y+54+36)}
+      }
+      y+=part?108:72;
     });
   }
   y+=46;
@@ -7187,8 +7232,18 @@ function shareSheet(P){
   var b=UI.shBill||billOf(P,p,UI.eid?p.log.find(function(x){return x.id===UI.eid}):null),T=BILLT[b.kind];
   return shell({icon:'share',tone:'t-g',title:'Share bill',sub:esc(p.name)+' · '+T[0].toLowerCase(),
     body:'<div id="shPrev" class="sh-prev" aria-live="polite">'+(UI.shUrl?'<img class="sh-img" id="shImg" alt="Bill preview" src="'+UI.shUrl+'">':'<p class="hint sh-load">Preparing the bill…</p>')+'</div>'+
+      (function(){var n=(b.entries||[]).filter(function(x){return x.st==='done'}).length;return n?'<div class="sh-note"><span>'+n+(n===1?' settled entry is':' settled entries are')+' still on this bill</span><button type="button" class="btn ghost sm" data-act="shrmOpen">Remove</button></div>':''})()+
       '<details class="sh-msg"><summary>Message text</summary><pre>'+esc(UI.shText||billText(b))+'</pre></details>',
     foot:'<div class="sh-acts"><button type="button" class="btn sh-main" data-act="shNative">'+ic('share',17)+'Share</button><button type="button" class="btn ghost" data-act="shWa">WhatsApp</button><button type="button" class="btn ghost" data-act="shCopy">Copy text</button><button type="button" class="btn ghost" data-act="shSave">Save image</button></div>'});
+}
+function shrmSheet(P){
+  var p=P.people.find(function(x){return x.id===UI.rid});if(!p)return '';
+  var rows=(UI.shrm||[]).map(function(id){return p.log.find(function(e){return e.id===id})}).filter(Boolean);
+  if(!rows.length)return '';
+  var li=rows.map(function(e){return '<li class="hx-r"><div class="hx-m"><b>'+esc(e.note||'Entry')+'</b><small>'+dlabel(e.d)+'</small></div><b class="hx-a">'+inr(Math.abs(e.amt))+'</b></li>'}).join('');
+  return shell({icon:'share',tone:'t-g',title:'Remove from the shared bill?',sub:(p.bal===0?esc(p.name)+' has settled everything. ':'')+'Paid entries stay in your history.',
+    body:'<ul class="hx-l shr-l">'+li+'</ul>',
+    foot:slideFoot({label:'Keep',act:'closeExpense'},{label:'Remove',act:'shrmGo'})});
 }
 function copyTxt(t,ok){
   function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:-999px;top:0;opacity:0';document.body.appendChild(a);a.select();var done=false;try{done=document.execCommand('copy')}catch(e){}a.remove();toast(done?ok:'Select the message text and copy it')}
@@ -7229,7 +7284,7 @@ function epersonSheet(P){
 function peopleSheets(P){
   if(!UI.expenseOpen)return '';
   var k=UI.sheetKind;
-  return k==='dc'?dcSheet(P):k==='share'?shareSheet(P):k==='repay'?repaySheet(P):k==='hist'?histSheet(P):k==='etx'?etxSheet(P):k==='eperson'?epersonSheet(P):k==='gsave'?gsaveSheet(P):k==='gnew'?gnewSheet(P):k==='ghist'?ghistSheet(P):k==='gent'?gentSheet(P):k==='rsv'?rsvSheet(P):k==='rsvuse'?rsvUseSheet(P):k==='rsvent'?rsvEntSheet(P):k==='fnew'?fnewSheet(P):k==='hdc'?hdcSheet(P):'';
+  return k==='dc'?dcSheet(P):k==='share'?shareSheet(P):k==='repay'?repaySheet(P):k==='hist'?histSheet(P):k==='etx'?etxSheet(P):k==='eperson'?epersonSheet(P):k==='gsave'?gsaveSheet(P):k==='gnew'?gnewSheet(P):k==='ghist'?ghistSheet(P):k==='gent'?gentSheet(P):k==='rsv'?rsvSheet(P):k==='rsvuse'?rsvUseSheet(P):k==='rsvent'?rsvEntSheet(P):k==='fnew'?fnewSheet(P):k==='hdc'?hdcSheet(P):k==='shrm'?shrmSheet(P):'';
 }
 
 
@@ -7403,6 +7458,18 @@ var ACT={
   openRepay:function(b){UI.rid=b.dataset.id;UI.ramt='';openSh('repay','ramt')},
   openHist:function(b){UI.rid=b.dataset.id;openSh('hist')},
   dvShare:function(b){var P=cur(),p=P.people.find(function(x){return x.id===b.dataset.id});if(!p)return;UI.rid=p.id;UI.eid=b.dataset.e||'';UI.shUrl='';UI.shBlob=null;UI.shBill=null;UI.shText='';openSh('share');shPrepare()},
+  shrmGo:function(){
+    var P=cur(),p=P.people.find(function(x){return x.id===UI.rid});
+    if(p)(UI.shrm||[]).forEach(function(id){var e=p.log.find(function(x){return x.id===id});if(e)delete e.shk});
+    UI.shrm=null;var back=UI.shrmBack;UI.shrmBack='';toast('Removed from the shared bill');
+    if(back==='share'&&p){ACT.dvShare({dataset:{id:p.id,e:''}});return}
+    UI.expenseOpen=false;render();
+  },
+  shrmOpen:function(){
+    var P=cur(),p=P.people.find(function(x){return x.id===UI.rid});if(!p)return;
+    var ids=shareItems(p).filter(function(r){return r.st==='done'&&r.id}).map(function(r){return r.id});
+    if(!ids.length)return;UI.shrm=ids;UI.shrmBack='share';openSh('shrm');
+  },
   shNative:function(){
     var t=UI.shText||'',b=UI.shBill;
     if(!navigator.share){ACT.shWa();return}
@@ -7859,9 +7926,16 @@ var FORMS={
     var fail=function(m){UI.err=m;render();var i=$('#ramt');if(i)i.focus()};
     if(!(a>0))return fail('Enter the payment amount, for example 200.');
     if(a>Math.abs(p.bal))return fail('That is more than the '+inr(Math.abs(p.bal))+' balance.');
+    var live=shareItems(p,true).filter(function(r){return r.st!=='done'&&r.id});
+    live.forEach(function(r){var e0=p.log.find(function(x){return x.id===r.id});if(e0)delete e0.shk});
     var s=p.bal>0?-a:a;p.bal=Math.round((p.bal+s)*100)/100;p.log.push({id:uid(),d:TODAY,amt:s,note:'Payment',pay:true});
     if(p.bal===0)p.due=null;
-    UI.expenseOpen=false;UI.err='';toast(p.bal===0?p.name+' is settled':'Payment saved');render();
+    var fresh=shareItems(p,true).filter(function(r){return r.st==='done'&&r.id&&live.some(function(l){return l.id===r.id})}).map(function(r){return r.id});
+    /* nothing leaves the shared bill without asking: until you answer, they stay on it */
+    fresh.forEach(function(id){var e1=p.log.find(function(x){return x.id===id});if(e1)e1.shk=1});
+    UI.err='';toast(p.bal===0?p.name+' is settled':'Payment saved');
+    if(fresh.length){UI.shrm=fresh;UI.shrmBack='';openSh('shrm');return}
+    UI.expenseOpen=false;render();
   },
   journal:function(){
     var P=cur(),t=(UI.jt!=null?UI.jt:'').trim();if(!t){$('#jt').focus();return}
