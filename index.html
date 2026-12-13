@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F4F1ED">
 <style>html{background:#F4F1ED}html[data-theme="dark"]{background:#0A0A0A}html[data-cp="mint"]{background:#E4EEE8}html[data-cp="mint"][data-theme="dark"]{background:#07110C}html[data-cp="emerald"]{background:#E3FAEB}html[data-cp="emerald"][data-theme="dark"]{background:#03120E}</style>
 <script>/* paint in the saved theme from the very first frame */(function(){try{var s={};try{s=JSON.parse(localStorage.getItem('mm-preview-v2'))||{}}catch(e){}var m=s.mmode||localStorage.getItem('mm-mode'),p=s.cpalV===2?s.cpal:'',d=document.documentElement,k=m==='dark'?'dark':'light',c=p==='mint'?'mint':p==='emerald'?'emerald':'ember';d.setAttribute('data-skin','mint');d.setAttribute('data-look','mint');d.setAttribute('data-cp',c);d.setAttribute('data-theme',k);d.setAttribute('data-mode',k);var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute('content',c==='mint'?(k==='dark'?'#07110C':'#E4EEE8'):c==='emerald'?(k==='dark'?'#03120E':'#E3FAEB'):(k==='dark'?'#0A0A0A':'#F4F1ED'))}catch(e){}})()</script>
-<script>(function(){var B="e36f3d5db2";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var B="c94c9dad2c";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
 <meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -3115,9 +3115,15 @@ html:root[data-skin] .mdo.th.on{border-color:var(--accent)}
 html:root[data-skin][data-theme="dark"] .hsw-a{color:var(--c1)}
 
 
+/*TEX[*/
+html:root[data-skin][data-cp="ember"]{
+  --tx-dots:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='150'%3E%3Cdefs%3E%3Cpattern id='p' width='6' height='6' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='3' cy='3' r='.95' fill='white'/%3E%3C/pattern%3E%3Cpattern id='q' width='12' height='12' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='9' cy='9' r='1.5' fill='white'/%3E%3C/pattern%3E%3CradialGradient id='g' cx='1' cy='0' r='1'%3E%3Cstop offset='0' stop-color='white'/%3E%3Cstop offset='.55' stop-color='white' stop-opacity='.32'/%3E%3Cstop offset='1' stop-color='black'/%3E%3C/radialGradient%3E%3Cmask id='m'%3E%3Crect width='260' height='150' fill='url(%23g)'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23m)' opacity='.42'%3E%3Crect width='260' height='150' fill='url(%23p)'/%3E%3Crect width='260' height='150' fill='url(%23q)'/%3E%3C/g%3E%3C/svg%3E");
+}
+/*]TEX*/
+
 /* ---------- Ember: near-black, charcoal cards, orange call-to-action (light = warm white + charcoal hero) ---------- */
-:root[data-skin="mint"][data-cp="ember"][data-theme="light"]{--c1:#F4F1ED;--c2:#DAD3CB;--c3:#141414;--c4:#EA4B2A;--c5:#FF8A5B;--c6:#B93A1F;--c7:#6F6F6F;--cx:var(--c3);--on-hero:#fff}
-:root[data-skin="mint"][data-cp="ember"][data-theme="dark"]{--c1:#0A0A0A;--c2:#EFEFEF;--c3:#1B1B1B;--c4:#EA4B2A;--c5:#8E2F1B;--c6:#FF9972;--c7:#8C8C8C;--cx:var(--c2);--on-hero:#fff}
+:root[data-skin="mint"][data-cp="ember"][data-theme="light"]{--c1:#F4F1ED;--c2:#DAD3CB;--c3:#141414;--c4:#E34B29;--c5:#FF8A5B;--c6:#B93A1F;--c7:#6F6F6F;--cx:var(--c3);--on-hero:#fff}
+:root[data-skin="mint"][data-cp="ember"][data-theme="dark"]{--c1:#0A0A0A;--c2:#EFEFEF;--c3:#1B1B1B;--c4:#E34B29;--c5:#8E2F1B;--c6:#FF9972;--c7:#8C8C8C;--cx:var(--c2);--on-hero:#fff}
 html:root[data-skin][data-cp="ember"][data-theme]{
   --bg:var(--c1);--ink:var(--cx);--ink-2:var(--rk17);--edge:var(--cx);--pop:var(--cx);
   --on-accent:#fff;--on-g:#fff;--on-band:#fff;--glow-k:0%;--wall:var(--c1);
@@ -3133,7 +3139,7 @@ html:root[data-skin][data-cp="ember"][data-theme="light"]{
   --mc:#FFFFFF;--mc2:color-mix(in srgb,var(--c2) 34%,#fff);--mtrack:color-mix(in srgb,var(--c2) 80%,var(--c1));--mtint:color-mix(in srgb,var(--c4) 12%,var(--c1));
   --mgf:var(--c4);--mgb:var(--c4);
   --mline:color-mix(in srgb,var(--c3) 10%,transparent);--mdot:color-mix(in srgb,var(--c3) 40%,transparent);--mfill:color-mix(in srgb,var(--c4) 55%,transparent);--mbarbg:color-mix(in srgb,var(--c3) 8%,transparent);--mhc:color-mix(in srgb,var(--c4) 20%,transparent);
-  --hA:#2C2A29;--hB:#201F1E;--hC:#171616;--hD:#0E0E0E;
+  --hA:#383839;--hB:#252525;--hC:#161616;--hD:#0C0C0C;
 }
 html:root[data-skin][data-cp="ember"][data-theme="dark"]{
   --ink-2:color-mix(in srgb,var(--c2) 62%,var(--c1));--good:#3DD27A;--bad:#FF5B4D;
@@ -3143,7 +3149,7 @@ html:root[data-skin][data-cp="ember"][data-theme="dark"]{
   --mc:var(--c3);--mc2:color-mix(in srgb,var(--c2) 7%,var(--c3));--mtrack:color-mix(in srgb,var(--c2) 15%,var(--c3));--mtint:color-mix(in srgb,var(--c4) 14%,var(--c3));
   --mgf:var(--c4);--mgb:var(--c4);
   --mline:color-mix(in srgb,var(--c2) 11%,transparent);--mdot:color-mix(in srgb,var(--c2) 42%,transparent);--mfill:color-mix(in srgb,var(--c4) 52%,transparent);--mbarbg:color-mix(in srgb,var(--c2) 10%,transparent);--mhc:color-mix(in srgb,var(--c4) 16%,transparent);
-  --hA:#34302E;--hB:#24211F;--hC:#181716;--hD:#101010;
+  --hA:#3B3B3C;--hB:#262626;--hC:#161616;--hD:#0B0B0B;
 }
 html:root[data-skin][data-cp="ember"] .fab,html:root[data-skin][data-cp="ember"] .fab svg,html:root[data-skin][data-cp="ember"] .av,html:root[data-skin][data-cp="ember"] .av-i{color:#fff}
 html:root[data-skin][data-cp="ember"][data-theme="light"]{--sk1:var(--c4);--sk2:var(--c6);--mk1:var(--c3);--mk2:var(--c4);--mk3:var(--c1);--mk4:var(--c1)}
@@ -3154,8 +3160,20 @@ html:root[data-skin][data-cp="ember"][data-theme] :is(.btn:not(.ghost),.mdk.add)
 html:root[data-skin][data-cp="ember"][data-theme="dark"] .bhr::before{background:radial-gradient(70% 46% at 50% 4%,color-mix(in srgb,var(--c4) 10%,transparent),transparent 72%)}
 html:root[data-skin][data-cp="ember"][data-theme="light"] .bhr::before{background:radial-gradient(70% 46% at 50% 4%,color-mix(in srgb,var(--c4) 12%,transparent),transparent 72%)}
 html:root[data-skin][data-cp="ember"][data-theme="dark"] .bhr{box-shadow:0 22px 38px -26px rgba(0,0,0,.8)}
-html:root[data-skin][data-cp="ember"][data-theme="dark"] :is(.card,.panel,.pcard,.ov-stage){background-image:linear-gradient(155deg,color-mix(in srgb,var(--c2) 6%,var(--c3)),var(--c3) 66%)}
+html:root[data-skin][data-cp="ember"][data-theme="dark"] .ov-stage{background-image:linear-gradient(155deg,color-mix(in srgb,var(--c2) 6%,var(--c3)),var(--c3) 66%)}
+/* ---- Vaulto details (Ember): charcoal cards with halftone corner + silver top edge, fine grain, silver sheen, marble scratches ---- */
+html:root[data-skin][data-cp="ember"][data-theme="dark"] :is(.card,.panel,.pcard){background-image:var(--tx-dots),linear-gradient(155deg,color-mix(in srgb,var(--c2) 6%,var(--c3)),var(--c3) 66%);background-repeat:no-repeat;background-position:right top,0 0;background-size:260px 150px,auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.11),inset 0 0 0 1px rgba(255,255,255,.025)}
 html:root[data-skin][data-cp="ember"][data-theme="dark"] .mx-body>.card{background-image:none}
+
+html:root[data-skin][data-cp="ember"][data-theme] :is(.bhr,.cbx){box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 26px 40px -30px rgba(0,0,0,.7)}
+html:root[data-skin][data-cp="ember"][data-theme] .bhr-btn{background-image:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0) 62%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.14)}
+/* silver card: smooth brushed-silver metal */
+html:root[data-skin][data-cp="ember"][data-theme] .dvc.g{color:#fff;background:linear-gradient(120deg,#38383b 0%,#58585c 28%,#8c8c91 52%,#66666a 70%,#2b2b2e 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.07),0 20px 30px -22px rgba(0,0,0,.8);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+html:root[data-skin][data-cp="ember"][data-theme] .dvc.g::after{background:rgba(255,255,255,.07)}
+html:root[data-skin][data-cp="ember"][data-theme] .rfx .dvc.g .rf-chip{background:rgba(0,0,0,.26);color:#fff}
+html:root[data-skin][data-cp="ember"][data-theme] .dvc.g .dvc-lg s:first-child{background:#141414}
+html:root[data-skin][data-cp="ember"][data-theme] .dvc.k{background-image:var(--tx-dots),radial-gradient(100% 80% at 100% 0%,rgba(227,75,41,.14),transparent 62%);background-repeat:no-repeat;background-position:right top,0 0;background-size:260px 150px,auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 18px 30px -22px rgba(0,0,0,.7)}
+html:root[data-skin][data-cp="ember"][data-theme="dark"] .dvc.n{background-image:var(--tx-dots);background-repeat:no-repeat;background-position:right top;background-size:260px 150px;box-shadow:inset 0 1px 0 rgba(255,255,255,.11)}
 
 /* ---------- Emerald: mint page, deep emerald hero, lime accents, dark-green dock (dark = deep green-black) ---------- */
 :root[data-skin="mint"][data-cp="emerald"][data-theme="light"]{--c1:#E3FAEB;--c2:#B9DDCC;--c3:#013C32;--c4:#DDE822;--c5:#8DE434;--c6:#2E8B6F;--c7:#0F694E;--cx:var(--c3);--on-hero:#fff}
@@ -3304,10 +3322,10 @@ html.gt-lock #root{visibility:hidden}
 <script src="site-config.js?v=e0ba03eb"></script>
 <script src="site.js?v=e0ba03eb"></script>
 <style>
-html[data-cp="ember"][data-theme="light"] #gate{--g-bg:#F4F1ED;--g-card:#FFFFFF;--g-ink:#141414;--g-ink2:#6A655F;--g-line:rgba(20,20,20,.12);--g-acc:#EA4B2A;--g-on:#FFFFFF;--g-field:#ECE7E1;--g-err:#C0392B}
-html[data-cp="ember"][data-theme="dark"] #gate{--g-bg:#0A0A0A;--g-card:#1B1B1B;--g-ink:#EFEFEF;--g-ink2:#9A9A9A;--g-line:rgba(255,255,255,.12);--g-acc:#EA4B2A;--g-on:#FFFFFF;--g-field:#262626;--g-err:#FF6B5E}
+html[data-cp="ember"][data-theme="light"] #gate{--g-bg:#F4F1ED;--g-card:#FFFFFF;--g-ink:#141414;--g-ink2:#6A655F;--g-line:rgba(20,20,20,.12);--g-acc:#E34B29;--g-on:#FFFFFF;--g-field:#ECE7E1;--g-err:#C0392B}
+html[data-cp="ember"][data-theme="dark"] #gate{--g-bg:#0A0A0A;--g-card:#1B1B1B;--g-ink:#EFEFEF;--g-ink2:#9A9A9A;--g-line:rgba(255,255,255,.12);--g-acc:#E34B29;--g-on:#FFFFFF;--g-field:#262626;--g-err:#FF6B5E}
 html[data-cp="ember"] #gate .gt-hero{background:linear-gradient(155deg,#34302E,#0A0A0A 70%);color:#EFEFEF}
-html[data-cp="ember"] #gate .gt-hero .gt-brand svg{color:#EA4B2A}
+html[data-cp="ember"] #gate .gt-hero .gt-brand svg{color:#E34B29}
 html[data-cp="emerald"][data-theme="light"] #gate{--g-bg:#E3FAEB;--g-card:#FFFFFF;--g-ink:#013C32;--g-ink2:#4F7A6D;--g-line:rgba(1,60,50,.14);--g-acc:#013C32;--g-on:#E3FAEB;--g-field:#D3F0DF;--g-err:#B3261E}
 html[data-cp="emerald"][data-theme="dark"] #gate{--g-bg:#03120E;--g-card:#0A2A22;--g-ink:#E3FAEB;--g-ink2:#8FB5A6;--g-line:rgba(227,250,235,.14);--g-acc:#D4EC2B;--g-on:#03120E;--g-field:#103A30;--g-err:#FF7A6B}
 html[data-cp="emerald"] #gate .gt-hero{background:linear-gradient(155deg,#0F694E,#013C32 70%);color:#E3FAEB}
@@ -3316,7 +3334,7 @@ html[data-cp="mint"][data-theme="light"] #gate{--g-bg:#E4EEE8;--g-card:#FFFFFF;-
 html[data-cp="mint"][data-theme="dark"] #gate{--g-bg:#07110C;--g-card:#0F1B15;--g-ink:#E9F3EC;--g-ink2:#93A89C;--g-line:rgba(255,255,255,.12);--g-acc:#6FD6A0;--g-on:#06150D;--g-field:#16251D;--g-err:#F0686C}
 html[data-cp="mint"] #gate .gt-hero{background:linear-gradient(155deg,#14573E,#0A2A1E 70%);color:#EAF6EE}
 html[data-cp="mint"] #gate .gt-hero .gt-brand svg{color:#B6F37C}
-html:not([data-cp]) #gate{--g-bg:#F4F1ED;--g-card:#FFFFFF;--g-ink:#141414;--g-ink2:#6A655F;--g-line:rgba(20,20,20,.12);--g-acc:#EA4B2A;--g-on:#FFFFFF;--g-field:#ECE7E1;--g-err:#C0392B}
+html:not([data-cp]) #gate{--g-bg:#F4F1ED;--g-card:#FFFFFF;--g-ink:#141414;--g-ink2:#6A655F;--g-line:rgba(20,20,20,.12);--g-acc:#E34B29;--g-on:#FFFFFF;--g-field:#ECE7E1;--g-err:#C0392B}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -3615,7 +3633,7 @@ function themeSheet(){
       '<div class="lk-r"><div><h3 class="fx-t">Journal</h3><p class="wp-note">Daily notes and mood. Off until you need it.</p></div>'+
       '<button type="button" class="lk big" role="switch" aria-checked="'+jn+'" data-act="journalTog" aria-label="Show the Journal tab"><span class="lk-k">'+ic('pen',14)+'</span></button></div></section>'+
       '<section class="fxs"><div class="fx-h"><h3 class="fx-t">Theme</h3></div><div class="mdsw" role="radiogroup" aria-label="Colour theme">'+
-      [['ember','Ember',['#0A0A0A','#EA4B2A','#F4F1ED']],['emerald','Emerald',['#E3FAEB','#013C32','#DDE822']],['mint','Green',['#E4EEE8','#14573E','#B6F37C']]].map(function(x){return '<button type="button" role="radio" class="mdo th'+(cpNow()===x[0]?' on':'')+'" aria-checked="'+(cpNow()===x[0])+'" data-act="cpal" data-v="'+x[0]+'"><span class="th-sw" aria-hidden="true">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</span><span>'+x[1]+'</span></button>'}).join('')+'</div></section>'+
+      [['ember','Ember',['#0A0A0A','#E34B29','#F4F1ED']],['emerald','Emerald',['#E3FAEB','#013C32','#DDE822']],['mint','Green',['#E4EEE8','#14573E','#B6F37C']]].map(function(x){return '<button type="button" role="radio" class="mdo th'+(cpNow()===x[0]?' on':'')+'" aria-checked="'+(cpNow()===x[0])+'" data-act="cpal" data-v="'+x[0]+'"><span class="th-sw" aria-hidden="true">'+x[2].map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</span><span>'+x[1]+'</span></button>'}).join('')+'</div></section>'+
       '<section class="fxs"><div class="fx-h"><h3 class="fx-t">Mode</h3></div><div class="mdsw" role="radiogroup" aria-label="Light or dark">'+
       [['light','Light'],['dark','Dark']].map(function(x){return '<button type="button" role="radio" class="mdo th'+(md===x[0]?' on':'')+'" aria-checked="'+(md===x[0])+'" data-act="mode" data-v="'+x[0]+'"><span>'+x[1]+'</span></button>'}).join('')+'</div></section>'/*ONB[*/+(window.__onb?window.__onb.row():'')/*]ONB*/,
     foot:slideOne({label:'Done',slide:'Slide to finish',act:'closeExpense'})});
