@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F4F1ED">
 <style>html{background:#F4F1ED}html[data-theme="dark"]{background:#0A0A0A}html[data-cp="mint"]{background:#E4EEE8}html[data-cp="mint"][data-theme="dark"]{background:#07110C}html[data-cp="emerald"]{background:#E3FAEB}html[data-cp="emerald"][data-theme="dark"]{background:#03120E}</style>
 <script>/* paint in the saved theme from the very first frame */(function(){try{var s={};try{s=JSON.parse(localStorage.getItem('mm-preview-v2'))||{}}catch(e){}var m=s.mmode||localStorage.getItem('mm-mode'),p=s.cpalV===2?s.cpal:'',d=document.documentElement,k=m==='dark'?'dark':'light',c=p==='mint'?'mint':p==='emerald'?'emerald':'ember';d.setAttribute('data-skin','mint');d.setAttribute('data-look','mint');d.setAttribute('data-cp',c);d.setAttribute('data-theme',k);d.setAttribute('data-mode',k);var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute('content',c==='mint'?(k==='dark'?'#07110C':'#E4EEE8'):c==='emerald'?(k==='dark'?'#03120E':'#E3FAEB'):(k==='dark'?'#0A0A0A':'#F4F1ED'))}catch(e){}})()</script>
-<script>(function(){var B="8a85f1ff64";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var B="759954422a";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
 <meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -3126,6 +3126,12 @@ html:root[data-skin] .bhr-sp small{color:rgba(255,255,255,.92)}
 html:root[data-skin] .bhr-chip{color:#fff}
 html:root[data-skin][data-cp="emerald"][data-theme] :is(.av,.av-i,.btn.pri,.btn:not(.ghost)){color:var(--c3)!important}
 
+/* swipe actions: always two colours in every palette and mode - red is always Delete, green is the other action (Edit, Add money, Add payment) */
+html:root[data-skin] .hsw-a{color:#FFFFFF!important}
+html:root[data-skin] .hsw-a.dl{background:#D92D20!important}
+html:root[data-skin] .hsw-a.ed{background:#16874A!important}
+html:root[data-skin] li.hsw.go .hsw-a.dl{background:#B42318!important}
+html:root[data-skin] li.hsw.go .hsw-a.ed{background:#0F6B3A!important}
 /*TEX[*/
 html:root[data-skin][data-cp="ember"]{
   --tx-dots:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='150'%3E%3Cdefs%3E%3Cpattern id='p' width='6' height='6' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='3' cy='3' r='.95' fill='white'/%3E%3C/pattern%3E%3Cpattern id='q' width='12' height='12' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='9' cy='9' r='1.5' fill='white'/%3E%3C/pattern%3E%3CradialGradient id='g' cx='1' cy='0' r='1'%3E%3Cstop offset='0' stop-color='white'/%3E%3Cstop offset='.55' stop-color='white' stop-opacity='.32'/%3E%3Cstop offset='1' stop-color='black'/%3E%3C/radialGradient%3E%3Cmask id='m'%3E%3Crect width='260' height='150' fill='url(%23g)'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23m)' opacity='.42'%3E%3Crect width='260' height='150' fill='url(%23p)'/%3E%3Crect width='260' height='150' fill='url(%23q)'/%3E%3C/g%3E%3C/svg%3E");
@@ -6854,8 +6860,8 @@ function svEntries(G){
   all.sort(function(a,b){return a.l.d<b.l.d?1:a.l.d>b.l.d?-1:b.i-a.i});
   var on=!!UI.svAll,show=on?all:all.slice(0,5);
   var li=show.map(function(r,i){
-    var out=r.l.amt<0;
-    return '<li><button type="button" class="dvr" data-act="goalHist" data-id="'+r.g.id+'"><span class="dvr-i in" aria-hidden="true">'+ic(r.g.icon||'piggy',19)+'</span><span class="dvr-m"><b class="nm">'+esc(r.g.name)+'</b><small>'+(out?'Taken out':'Saved')+' · '+shortD(r.l.d)+'</small></span><b class="dvr-a '+(out?'neg':'pos')+'">'+(out?'−':'+')+inr(Math.abs(r.l.amt))+'</b></button></li>';
+    var out=r.l.amt<0,sw=!r.l.seed;
+    return '<li'+(sw?' class="dvr-w hsw'+(UI.expenseOpen&&UI.sheetKind==='hdc'&&UI.hdk==='s'&&UI.hdi===r.l.id?' open go dir-l':'')+'" data-sr="svEdit" data-hk="s" data-hid="'+r.l.id+'" data-hg="'+r.g.id+'"':'')+'>'+(sw?dswAct('pen','Edit')+'<div class="hsw-s">':'')+'<button type="button" class="dvr" data-act="goalHist" data-id="'+r.g.id+'"><span class="dvr-i in" aria-hidden="true">'+ic(r.g.icon||'piggy',19)+'</span><span class="dvr-m"><b class="nm">'+esc(r.g.name)+'</b><small>'+(out?'Taken out':'Saved')+' · '+shortD(r.l.d)+'</small></span><b class="dvr-a '+(out?'neg':'pos')+'">'+(out?'−':'+')+inr(Math.abs(r.l.amt))+'</b></button>'+(sw?'</div>':'')+'</li>';
   }).join('');
   return '<section class="dvt m-svr" aria-label="Recent savings"><div class="dvt-h"><h3>Recent savings</h3>'+(all.length>5?'<button type="button" class="dvt-all" data-act="svAll">'+(on?'Show less':'See all')+ic('arrow',14)+'</button>':'')+'</div>'+
     (li?'<ul class="dvtl">'+li+'</ul>':'<p class="hint">Nothing saved yet. Tap + to add money to a goal.</p>')+'</section>';
@@ -6875,9 +6881,11 @@ function rsvRows(M){
     var f=F?F.id:'',bal=fundBal(M,f),nm=F?esc(F.name):'General';
     var tile='<span class="dvr-i svg-i" style="--tc:'+dvtc()[i%dvtc().length]+'" aria-hidden="true">'+ic(F?F.icon||'piggy':'shield',20)+'</span>',
       main=tile+'<span class="dvr-m"><b class="nm">'+nm+'</b><small>'+(F?'Fund':'No goal')+'</small></span><b class="dvr-a">'+inr(bal)+'</b>';
-    return '<li class="svg-w rs-w">'+(F?'<button type="button" class="dvr svg-r" data-act="openFedit" data-id="'+F.id+'" aria-label="'+nm+', '+inrs(bal)+'. Edit fund">'+main+'</button>':'<div class="dvr svg-r">'+main+'</div>')+
+    var can=!!F&&!resLog(M).some(function(l){return l.f===F.id}),
+      sw=can?'data-sl="dsAsk" data-dk="f" data-did="'+F.id+'"':'data-nol="'+(F?'A fund with activity can’t be removed':'The General reserve can’t be removed')+'"';
+    return '<li class="svg-w rs-w hsw'+(can&&dswOpen('f',F.id)?' open go dir-l':'')+'" data-sr="rsAdd" data-f="'+f+'" '+sw+'>'+dswAct('plus','Add money',can?'Remove':false)+'<div class="hsw-s">'+(F?'<button type="button" class="dvr svg-r" data-act="openFedit" data-id="'+F.id+'" aria-label="'+nm+', '+inrs(bal)+'. Edit fund">'+main+'</button>':'<div class="dvr svg-r">'+main+'</div>')+
       '<button type="button" class="dvr-sh svg-add rs-b" data-act="openRsv" data-v="in" data-f="'+f+'" aria-label="Add money to '+nm+'">'+ic('plus',17)+'</button>'+
-      '<button type="button" class="dvr-sh svg-add rs-b" data-act="openRsv" data-v="use" data-f="'+f+'"'+(bal>0?'':' disabled')+' aria-label="Use money from '+nm+'">'+ic('dl',17)+'</button></li>';
+      '<button type="button" class="dvr-sh svg-add rs-b" data-act="openRsv" data-v="use" data-f="'+f+'"'+(bal>0?'':' disabled')+' aria-label="Use money from '+nm+'">'+ic('dl',17)+'</button></div></li>';
   }).join('');
   return '<section class="dvt sv-rs" aria-label="Reserves"><div class="dvt-h"><h3>Reserves</h3><button type="button" class="dvt-all" data-act="openFnew">'+ic('plus',14)+'New fund</button></div><ul class="dvtl">'+li+'</ul></section>';
 }
@@ -6888,16 +6896,16 @@ function rsvEntries(M){
   var on=!!UI.rsAll,show=on?all:all.slice(0,5);
   var li=show.map(function(r){
     var l=r.l,out=l.amt<0,ttl=l.t==='use'?(l.n||'Spent'):l.t==='back'?(l.n||'Moved to balance'):(l.n||'Added from balance');
-    return '<li><button type="button" class="dvr" data-act="rsvEdit" data-id="'+l.id+'"><span class="dvr-i'+(out?'':' in')+'" aria-hidden="true">'+ic(l.t==='in'?'ul':l.t==='back'?'wallet':'dl',19)+'</span><span class="dvr-m"><b class="nm">'+esc(ttl)+'</b><small>'+(l.f?esc(fundName(M,l.f))+' · ':'')+(l.t==='use'&&l.n?'Spent · ':'')+shortD(l.d)+'</small></span><b class="dvr-a '+(out?'neg':'pos')+'">'+(out?'−':'+')+inr(Math.abs(l.amt))+'</b></button></li>';
+    return '<li class="dvr-w hsw'+(UI.expenseOpen&&UI.sheetKind==='hdc'&&UI.hdk==='r'&&UI.hdi===l.id?' open go dir-l':'')+'" data-sr="rsEdit" data-hk="r" data-hid="'+l.id+'">'+dswAct('pen','Edit')+'<div class="hsw-s"><button type="button" class="dvr" data-act="rsvEdit" data-id="'+l.id+'"><span class="dvr-i'+(out?'':' in')+'" aria-hidden="true">'+ic(l.t==='in'?'ul':l.t==='back'?'wallet':'dl',19)+'</span><span class="dvr-m"><b class="nm">'+esc(ttl)+'</b><small>'+(l.f?esc(fundName(M,l.f))+' · ':'')+(l.t==='use'&&l.n?'Spent · ':'')+shortD(l.d)+'</small></span><b class="dvr-a '+(out?'neg':'pos')+'">'+(out?'−':'+')+inr(Math.abs(l.amt))+'</b></button></div></li>';
   }).join('');
   return '<section class="dvt m-svr sv-ra" aria-label="Reserve activity"><div class="dvt-h"><h3>Reserve activity</h3>'+(all.length>5?'<button type="button" class="dvt-all" data-act="rsvAll">'+(on?'Show less':'See all')+ic('arrow',14)+'</button>':'')+'</div><ul class="dvtl">'+li+'</ul></section>';
 }
 function svGoalList(G){
   var li=G.map(function(g,i){
     var sv=gSaved(g),p=g.target?Math.min(100,Math.round(sv/g.target*100)):0;
-    return '<li class="svg-w"><button type="button" class="dvr svg-r" data-act="goalHist" data-id="'+g.id+'" aria-label="'+esc(g.name)+', '+p+' percent saved, '+inr(sv)+' of '+inr(g.target)+'"><span class="dvr-i svg-i" style="--tc:'+dvtc()[i%dvtc().length]+'" aria-hidden="true">'+ic(g.icon||'piggy',20)+'</span>'+
+    return '<li class="svg-w hsw'+(dswOpen('g',g.id)?' open go dir-l':'')+'" data-sl="dsAsk" data-sr="svAdd" data-dk="g" data-did="'+g.id+'">'+dswAct('plus','Add money')+'<div class="hsw-s"><button type="button" class="dvr svg-r" data-act="goalHist" data-id="'+g.id+'" aria-label="'+esc(g.name)+', '+p+' percent saved, '+inr(sv)+' of '+inr(g.target)+'"><span class="dvr-i svg-i" style="--tc:'+dvtc()[i%dvtc().length]+'" aria-hidden="true">'+ic(g.icon||'piggy',20)+'</span>'+
       '<span class="dvr-m"><b class="nm">'+esc(g.name)+'</b><small>'+inr(sv)+' of '+inr(g.target)+'</small><span class="svg-b" aria-hidden="true"><i style="width:'+p+'%"></i></span></span><b class="dvr-a '+(p>=100?'pos':'')+'">'+(p>=100?'Done':p+'%')+'</b></button>'+
-      '<button type="button" class="dvr-sh svg-add" data-act="openGsave" data-id="'+g.id+'" aria-label="Add money to '+esc(g.name)+'">'+ic('plus',17)+'</button></li>';
+      '<button type="button" class="dvr-sh svg-add" data-act="openGsave" data-id="'+g.id+'" aria-label="Add money to '+esc(g.name)+'">'+ic('plus',17)+'</button></div></li>';
   }).join('');
   return '<section class="dvt sv-g" aria-label="Goals"><div class="dvt-h"><h3>Goals</h3></div><ul class="dvtl">'+li+'</ul></section>';
 }
@@ -7123,7 +7131,22 @@ function hdcSheet(P){
     body:'<div class="hdc"><span class="rf-ic dvr-i'+(k==='e'?'':' in')+'">'+ico+'</span><span class="dvr-m rf-t"><b class="nm">'+esc(r.t)+'</b><small>'+sub+'</small></span><b class="dvr-a rf-a '+tone+'">'+sign+inr(Math.abs(r.amt))+'</b></div>',
     foot:slideFoot({label:'Cancel',act:'closeExpense'},{label:'Delete',act:'hSwDel'})});
 }
+function dswSvSheet(P){
+  var M=moneyOf(P);
+  if(UI.dsk==='g'){
+    var g=goalList(P).find(function(x){return x.id===UI.dsi});if(!g)return '';
+    var n=(g.log||[]).length;
+    return shell({icon:'trash',tone:'t-r',title:'Delete '+esc(g.name)+'?',sub:'The goal and all its savings are removed for good.',
+      body:'<div class="hdc"><span class="dvr-i in" aria-hidden="true">'+ic(g.icon||'piggy',19)+'</span><span class="dvr-m rf-t"><b class="nm">'+esc(g.name)+'</b><small>'+n+(n===1?' saving':' savings')+'</small></span><b class="dvr-a rf-a pos">'+inr(gSaved(g))+'</b></div>',
+      foot:slideFoot({label:'Cancel',act:'closeExpense'},{label:'Delete',act:'dsGo'})});
+  }
+  var F=fundsOf(M).find(function(x){return x.id===UI.dsi});if(!F)return '';
+  return shell({icon:'trash',tone:'t-r',title:'Remove '+esc(F.name)+'?',sub:'This fund has no activity, so nothing is lost.',
+    body:'<div class="hdc"><span class="dvr-i in" aria-hidden="true">'+ic(F.icon||'piggy',19)+'</span><span class="dvr-m rf-t"><b class="nm">'+esc(F.name)+'</b><small>Fund</small></span><b class="dvr-a rf-a">'+inr(fundBal(M,F.id))+'</b></div>',
+    foot:slideFoot({label:'Cancel',act:'closeExpense'},{label:'Remove',act:'dsGo'})});
+}
 function dswSheet(P){
+  if(UI.dsk==='g'||UI.dsk==='f')return dswSvSheet(P);
   var p=P.people.find(function(x){return x.id===UI.dsi});if(!p)return '';
   if(UI.dsk==='p'){
     var n=p.log.length,am=p.bal>0?'+'+inr(p.bal):p.bal<0?'−'+inr(-p.bal):'Settled',tn=p.bal>0?'pos':p.bal<0?'neg':'';
@@ -7307,11 +7330,11 @@ function dvHero(owed,owe){
     '<div class="bhr-act"><button type="button" class="bhr-btn" data-act="openDc">'+ic('plus',17)+'Add entry</button><button type="button" class="bhr-btn" data-act="openDc" data-id="__new">'+ic('userplus',17)+'New person</button></div></section>';
 }
 /* Debts rows share the History swipe: left = Delete (asks first), right = the row's quick action */
-function dswAct(ico,lab){
+function dswAct(ico,lab,del){
   return '<span class="hsw-a ed" aria-hidden="true"><span class="hsw-t">'+ic(ico,19)+'<b>'+lab+'</b></span></span>'+
-    '<span class="hsw-a dl" aria-hidden="true"><span class="hsw-t">'+ic('trash',19)+'<b>Delete</b></span></span>';
+    (del===false?'':'<span class="hsw-a dl" aria-hidden="true"><span class="hsw-t">'+ic('trash',19)+'<b>'+(del||'Delete')+'</b></span></span>');
 }
-function dswOpen(k,id,eid){return UI.expenseOpen&&UI.sheetKind==='dsw'&&UI.dsk===k&&UI.dsi===id&&(k==='p'||UI.dse===eid)}
+function dswOpen(k,id,eid){return UI.expenseOpen&&UI.sheetKind==='dsw'&&UI.dsk===k&&UI.dsi===id&&(k==='p'||k==='g'||k==='f'||UI.dse===eid)}
 function dvPeopleList(P,L){
   var li=L.map(function(p){
     var amt=p.bal>0?'<b class="dvr-a pos">+'+inr(p.bal)+'</b>':p.bal<0?'<b class="dvr-a neg">−'+inr(-p.bal)+'</b>':'<b class="dvr-a"></b>',
@@ -7943,16 +7966,27 @@ var ACT={
     var y=window.scrollY;openSh('dsw');window.scrollTo(0,y)
   },
   dsPay:function(li){var y=window.scrollY;ACT.openRepay({dataset:{id:li.dataset.did}});window.scrollTo(0,y)},
+  svAdd:function(li){var y=window.scrollY;ACT.openGsave({dataset:{id:li.dataset.did}});window.scrollTo(0,y)},
+  svEdit:function(li){var y=window.scrollY;ACT.editSave({dataset:{g:li.dataset.hg,id:li.dataset.hid}});UI.gentList=true;window.scrollTo(0,y)},
+  rsAdd:function(li){var y=window.scrollY;ACT.openRsv({dataset:{v:'in',f:li.dataset.f||''}});window.scrollTo(0,y)},
+  rsEdit:function(li){var y=window.scrollY;ACT.rsvEdit({dataset:{id:li.dataset.hid}});window.scrollTo(0,y)},
   dsEntry:function(li){var y=window.scrollY;ACT.openDc({dataset:{id:li.dataset.did}});window.scrollTo(0,y)},
   dsEdit:function(li){
     UI.rid=li.dataset.did;var y=window.scrollY;ACT.editTx({dataset:{id:li.dataset.de}});UI.etxList=true;window.scrollTo(0,y)
   },
   dsGo:function(){
-    var P=cur(),p=P&&P.people.find(function(x){return x.id===UI.dsi}),k=UI.dsk,eid=UI.dse;
+    var P=cur(),p=P&&P.people.find(function(x){return x.id===UI.dsi}),k=UI.dsk,eid=UI.dse,sid=UI.dsi;
     var sb=document.querySelector('.sheet-back'),li=document.querySelector('li.hsw.open');
     var fin=function(){
       var y=window.scrollY;
-      if(p){
+      if(k==='g'){
+        var GL=goalList(P),gi=GL.findIndex(function(x){return x.id===sid});
+        if(gi>=0){var gn=GL[gi].name;GL.splice(gi,1);toast(gn+' deleted')}
+      }else if(k==='f'){
+        var FM=moneyOf(P),FL=fundsOf(FM),fi=FL.findIndex(function(x){return x.id===sid});
+        if(resLog(FM).some(function(l){return l.f===sid}))toast('A fund with activity can’t be removed');
+        else if(fi>=0){FL.splice(fi,1);toast('Fund removed')}
+      }else if(p){
         if(k==='p'){P.people=P.people.filter(function(x){return x.id!==p.id});toast(p.name+' removed')}
         else{var e=p.log.find(function(x){return x.id===eid});if(e){p.bal=round2(p.bal-e.amt);p.log=p.log.filter(function(x){return x.id!==eid});refreshDue(p);toast('Entry deleted')}}
       }
@@ -8050,11 +8084,11 @@ var ACT={
     if(!UI.cdel){UI.cdel=true;b.lastChild.textContent='Tap again to delete';b.classList.add('arm');return}
     var g=goalList(cur()).find(function(x){return x.id===UI.gid});
     if(g){g.log=g.log.filter(function(l){return l.id!==UI.gent});toast('Saving deleted')}
-    UI.cdel=false;openSh('ghist');
+    UI.cdel=false;if(UI.gentList){UI.gentList=false;UI.expenseOpen=false;render()}else openSh('ghist');
   },
   editSave:function(b){
     var g=goalList(cur()).find(function(x){return x.id===b.dataset.g}),l=g&&g.log.find(function(x){return x.id===b.dataset.id});if(!l)return;
-    UI.gid=g.id;UI.gent=l.id;UI.gentamt=String(l.amt);UI.gentd=l.d;UI.cdel=false;openSh('gent','gentamt');
+    UI.gid=g.id;UI.gent=l.id;UI.gentamt=String(l.amt);UI.gentd=l.d;UI.cdel=false;UI.gentList=false;openSh('gent','gentamt');
   },
   goalHist:function(b){UI.gid=b.dataset.id;openSh('ghist')},
   editGoal:function(b){
@@ -8248,7 +8282,7 @@ var FORMS={
     var cash=mm(P).cash,delta=a-l.amt;
     if(!(a>0)){UI.err='Enter the amount, for example 2000.';render();var i=$('#gentamt');if(i)i.focus();return}
     if(delta>cash){UI.err='That is '+inr(delta)+' more, and your cash is '+inrs(cash)+'.';render();return}
-    l.amt=a;l.d=UI.gentd||l.d;toast('Saving updated');UI.err='';openSh('ghist');
+    l.amt=a;l.d=UI.gentd||l.d;toast('Saving updated');UI.err='';if(UI.gentList){UI.gentList=false;UI.expenseOpen=false;render()}else openSh('ghist');
   },
   addChapter:function(){
     var St=studyOf(cur()),n=(UI.chName||'').trim();if(!n){return $('#chName').focus()}
@@ -8497,11 +8531,12 @@ document.addEventListener('click',function(e){if(e.target.classList&&e.target.cl
     W={li:li,id:e.pointerId,x:e.clientX,y:e.clientY,lock:0,sg:0,dx:0,w:li.offsetWidth||320,lx:e.clientX,lt:performance.now(),v:0};
   },true);
   document.addEventListener('pointermove',function(e){
-    if(!W||e.pointerId!==W.id)return;
+    if(!W||e.pointerId!==W.id||W.dead)return;
     var dx=e.clientX-W.x,dy=e.clientY-W.y;
     if(!W.lock){
       if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){W=null;return}
       if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.3){
+        if(dx<0&&W.li.hasAttribute('data-nol')){W.dead=1;var nm=W.li.getAttribute('data-nol');if(nm)toast(nm);return}
         W.lock=1;W.sg=dx<0?-1:1;W.li.classList.add('drag');
         try{W.li.setPointerCapture(e.pointerId)}catch(_){}
       }else return;
@@ -8516,6 +8551,7 @@ document.addEventListener('click',function(e){if(e.target.classList&&e.target.cl
   function fin(e,cancel){
     if(!W||(e&&e.pointerId!==W.id))return;
     var w=W,li=w.li;W=null;
+    if(w.dead){SUP=performance.now();return}
     if(!w.lock)return;
     SUP=performance.now();
     try{li.releasePointerCapture(w.id)}catch(_){}
