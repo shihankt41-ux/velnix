@@ -7,8 +7,8 @@
 <meta name="description" content="velnix: your money, daily routine and study in one calm place.">
 <meta name="theme-color" content="#F4F1ED">
 <style>html{background:#F4F1ED}html[data-theme="dark"]{background:#0A0A0A}html[data-cp="mint"]{background:#E4EEE8}html[data-cp="mint"][data-theme="dark"]{background:#07110C}html[data-cp="emerald"]{background:#E3FAEB}html[data-cp="emerald"][data-theme="dark"]{background:#03120E}</style>
-<script>/* paint in the saved theme from the very first frame */(function(){try{var s={};try{s=JSON.parse(localStorage.getItem('mm-preview-v2'))||{}}catch(e){}var m=s.mmode||localStorage.getItem('mm-mode'),p=s.cpalV===2?s.cpal:'',d=document.documentElement,k=m==='dark'?'dark':'light',c=p==='mint'?'mint':p==='emerald'?'emerald':'ember';d.setAttribute('data-skin','mint');d.setAttribute('data-look','mint');d.setAttribute('data-cp',c);d.setAttribute('data-theme',k);d.setAttribute('data-mode',k);var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute('content',c==='mint'?(k==='dark'?'#07110C':'#E4EEE8'):c==='emerald'?(k==='dark'?'#03120E':'#E3FAEB'):(k==='dark'?'#0A0A0A':'#F4F1ED'))}catch(e){}})()</script>
-<script>(function(){var B="5804f07f71";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
+<script>/* paint in the saved theme from the very first frame */(function(){try{var s={};try{s=JSON.parse(localStorage.getItem('mm-preview-v2'))||{}}catch(e){}var m=s.mmode||localStorage.getItem('mm-mode'),p=s.cpalV===2?s.cpal:'',d=document.documentElement,k=m==='dark'?'dark':'light',c=p==='mint'?'mint':p==='emerald'?'emerald':'ember';d.setAttribute('data-skin','mint');d.setAttribute('data-look','mint');d.setAttribute('data-cp',c);d.setAttribute('data-theme',k);d.setAttribute('data-mode',k);try{if(window.matchMedia('(max-width:719px)').matches)d.setAttribute('data-sb','hero')}catch(e){}var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute('content',c==='mint'?(k==='dark'?'#07110C':'#E4EEE8'):c==='emerald'?(k==='dark'?'#03120E':'#E3FAEB'):(k==='dark'?'#0A0A0A':'#F4F1ED'))}catch(e){}})()</script>
+<script>(function(){var B="e2b44216a5";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
 <meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -3132,6 +3132,23 @@ html:root[data-skin] .hsw-a.dl{background:#D92D20!important}
 html:root[data-skin] .hsw-a.ed{background:#16874A!important}
 html:root[data-skin] li.hsw.go .hsw-a.dl{background:#B42318!important}
 html:root[data-skin] li.hsw.go .hsw-a.ed{background:#0F6B3A!important}
+/* ===== v65: the phone's top strip, glass and fades ===== */
+/* the phone paints its top strip in the body colour; while the Money hero is at the top the body wears the hero's colour, so no light band shows */
+html[data-sb="hero"],html[data-sb="hero"] body{background-color:var(--hA)!important}
+html[data-sb="hero"] body{background-image:none!important}
+html:root[data-skin] .appbar.bhr-top{pointer-events:none}
+html:root[data-skin] .appbar.bhr-top>*{pointer-events:auto}
+/* the wheel's side cards dissolve into the hero where they tuck behind the middle card, so no line is cut in half */
+html:root[data-skin] .mx-c[data-p="u"]{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 66%,rgba(0,0,0,.55) 82%,transparent 98%);mask-image:linear-gradient(to bottom,#000 0,#000 66%,rgba(0,0,0,.55) 82%,transparent 98%)}
+html:root[data-skin] .mx-c[data-p="d"]{-webkit-mask-image:linear-gradient(to top,#000 0,#000 66%,rgba(0,0,0,.55) 82%,transparent 98%);mask-image:linear-gradient(to top,#000 0,#000 66%,rgba(0,0,0,.55) 82%,transparent 98%)}
+@media (max-width:899px){
+  /* list rows melt away above the dock instead of being cut by it */
+  .wrap::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(112px + env(safe-area-inset-bottom,0px));z-index:30;pointer-events:none;
+    background:linear-gradient(to top,color-mix(in srgb,var(--bg) 97%,transparent) 0%,color-mix(in srgb,var(--bg) 88%,transparent) 28%,color-mix(in srgb,var(--bg) 52%,transparent) 56%,color-mix(in srgb,var(--bg) 16%,transparent) 82%,transparent 100%)}
+  /* the dock as frosted glass */
+  html:root:root[data-skin][data-theme="light"] .tabs{background:color-mix(in srgb,#ffffff 85%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);border:1px solid rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 16px 34px -16px rgba(20,20,20,.32),0 2px 10px rgba(20,20,20,.07)}
+  html:root:root[data-skin][data-theme="dark"] .tabs{background:color-mix(in srgb,#1c1c1c 84%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 34px -14px rgba(0,0,0,.85)}
+}
 /*TEX[*/
 html:root[data-skin][data-cp="ember"]{
   --tx-dots:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='150'%3E%3Cdefs%3E%3Cpattern id='p' width='6' height='6' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='3' cy='3' r='.95' fill='white'/%3E%3C/pattern%3E%3Cpattern id='q' width='12' height='12' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='9' cy='9' r='1.5' fill='white'/%3E%3C/pattern%3E%3CradialGradient id='g' cx='1' cy='0' r='1'%3E%3Cstop offset='0' stop-color='white'/%3E%3Cstop offset='.55' stop-color='white' stop-opacity='.32'/%3E%3Cstop offset='1' stop-color='black'/%3E%3C/radialGradient%3E%3Cmask id='m'%3E%3Crect width='260' height='150' fill='url(%23g)'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23m)' opacity='.42'%3E%3Crect width='260' height='150' fill='url(%23p)'/%3E%3Crect width='260' height='150' fill='url(%23q)'/%3E%3C/g%3E%3C/svg%3E");
@@ -4212,6 +4229,7 @@ function render(){
   fitTabs();fitTags();fitNums();
   mpgInit();
   mhFit();
+  sbSync();clearTimeout(SBT);SBT=setTimeout(function(){mhFit();sbSync()},520);
   navSync();
 }
 /* big numbers shrink to fit their box instead of wrapping onto two lines */
@@ -6535,7 +6553,7 @@ function mxPaint(){
   var cs=st.querySelectorAll('.mx-c'),dots=st.querySelectorAll('.mx-dots i'),mid=mxMid(),k,el,i,p,on,dd;
   for(k=0;k<cs.length;k++){
     el=cs[k];i=+el.getAttribute('data-i');dd=mxWrap(i-MXW.c);p=mxPose(dd);el.style.setProperty('--f',Math.max(0,1-Math.abs(dd)).toFixed(3));
-    el.style.transform=p.t;el.style.opacity=p.o;el.style.zIndex=p.z;el.style.pointerEvents=+p.o<.05?'none':'';
+    el.style.transform=p.t;el.style.opacity=p.o;el.style.zIndex=p.z;el.setAttribute('data-p',dd<-.04?'u':dd>.04?'d':'m');el.style.pointerEvents=+p.o<.05?'none':'';
     on=i===mid;if(el.classList.contains('mid')!==on){el.classList.toggle('mid',on);el.setAttribute('aria-current',on?'true':'false');if(on){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}}
     if(dots[i])dots[i].classList.toggle('on',on);
   }
@@ -6554,7 +6572,7 @@ function mxAnim(to,ms){
 }
 function mxCard(i,k,cls,tone,lead,lab,val,sub,aria,subCls){
   var p=mxPose(mxWrap(i-MXW.c)),mid=mxMid()===i;
-  return '<button type="button" class="mx-c '+cls+' '+tone+(mid?' mid':'')+'" data-act="mxPick" data-i="'+i+'" data-v="'+k+'" aria-label="'+esc(aria)+'" aria-current="'+(mid?'true':'false')+'" style="transform:'+p.t+';opacity:'+p.o+';z-index:'+p.z+'">'+lead+
+  return '<button type="button" class="mx-c '+cls+' '+tone+(mid?' mid':'')+'" data-p="'+(mid?'m':(mxWrap(i-MXW.c)<0?'u':'d'))+'" data-act="mxPick" data-i="'+i+'" data-v="'+k+'" aria-label="'+esc(aria)+'" aria-current="'+(mid?'true':'false')+'" style="transform:'+p.t+';opacity:'+p.o+';z-index:'+p.z+'">'+lead+
     '<span class="mx-t"><span class="lab">'+lab+'</span><b class="mx-big">'+val+'</b><small'+(subCls?' class="'+subCls+'"':'')+'>'+sub+'</small></span><span class="mx-go" aria-hidden="true">'+ic('chev',16)+'</span></button>';
 }
 function mxRing(tn,f){
@@ -7241,6 +7259,31 @@ function mhFit(){
   try{var w=document.querySelector('.wrap');if(!w||!document.querySelector('.appbar.bhr-top'))return;var cs=getComputedStyle(w);document.documentElement.style.setProperty('--mh-up',Math.max(0,w.getBoundingClientRect().top+(window.pageYOffset||0)+(parseFloat(cs.paddingTop)||0))+'px')}catch(e){}
 }
 window.addEventListener('resize',mhFit);
+/* the phone paints its top strip in the page's body colour. On Money the hero runs to the very top, so while it is there the body takes the hero's top colour (and the theme colour with it); once the page scrolls past the hero, everything goes back to the normal ground */
+function sbSync(){
+  try{
+    var d=document.documentElement,h=document.querySelector('.bhr'),on=false;
+    if(h&&window.matchMedia&&window.matchMedia('(max-width:719px)').matches){
+      var r=h.getBoundingClientRect(),pt=parseFloat(getComputedStyle(d).paddingTop)||0;
+      on=r.top<=pt+24&&r.bottom>pt+28;
+    }
+    var cur=d.getAttribute('data-sb')==='hero';
+    if(on!==cur){if(on)d.setAttribute('data-sb','hero');else d.removeAttribute('data-sb')}
+    var tc=document.querySelector('meta[name=theme-color]');
+    if(tc){
+      var md=d.getAttribute('data-theme')==='dark',cp=d.getAttribute('data-cp'),v;
+      if(on)v=(getComputedStyle(d).getPropertyValue('--hA')||'').trim();
+      if(!v)v=cp==='mint'?(md?'#07110C':'#E4EEE8'):cp==='emerald'?(md?'#03120E':'#E3FAEB'):(md?'#0A0A0A':'#F4F1ED');
+      if(tc.getAttribute('content')!==v)tc.setAttribute('content',v);
+    }
+  }catch(e){}
+}
+var SBQ=0,SBT=0;
+function sbQueue(){if(SBQ)return;SBQ=requestAnimationFrame(function(){SBQ=0;sbSync()})}
+window.addEventListener('scroll',sbQueue,{passive:true});
+window.addEventListener('resize',sbQueue);
+window.addEventListener('pageshow',function(){mhFit();sbSync()});
+window.addEventListener('load',function(){mhFit();sbSync();setTimeout(function(){mhFit();sbSync()},400);setTimeout(function(){mhFit();sbSync()},1500)});
 function mpgInit(){
   var g=document.getElementById('mpg');if(!g)return;
   var ps=g.children;
