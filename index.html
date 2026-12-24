@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F4F1ED">
 <style>html{background:#F4F1ED}html[data-theme="dark"]{background:#0A0A0A}html[data-cp="mint"]{background:#E4EEE8}html[data-cp="mint"][data-theme="dark"]{background:#07110C}html[data-cp="emerald"]{background:#E3FAEB}html[data-cp="emerald"][data-theme="dark"]{background:#03120E}</style>
 <script>/* paint in the saved theme from the very first frame */(function(){try{var s={};try{s=JSON.parse(localStorage.getItem('mm-preview-v2'))||{}}catch(e){}var m=s.mmode||localStorage.getItem('mm-mode'),p=s.cpalV===2?s.cpal:'',d=document.documentElement,k=m==='dark'?'dark':'light',c=p==='mint'?'mint':p==='emerald'?'emerald':'ember';d.setAttribute('data-skin','mint');d.setAttribute('data-look','mint');d.setAttribute('data-cp',c);d.setAttribute('data-theme',k);d.setAttribute('data-mode',k);try{if(window.matchMedia('(max-width:719px)').matches)d.setAttribute('data-sb','hero')}catch(e){}var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute('content',c==='mint'?(k==='dark'?'#07110C':'#E4EEE8'):c==='emerald'?(k==='dark'?'#03120E':'#E3FAEB'):(k==='dark'?'#0A0A0A':'#F4F1ED'))}catch(e){}})()</script>
-<script>(function(){var B="65077e7a73";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var B="a65c6ea2e1";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
 <meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -2603,7 +2603,23 @@ html:root[data-skin] .bhr{position:relative;margin:0 2px;padding:84px 14px 12px;
 .bhr-i{background-image:linear-gradient(90deg,color-mix(in srgb,var(--q20) 86%,transparent) 0%,var(--q20) 22%,color-mix(in srgb,var(--q20) 82%,var(--hD)) 100%)}
 .bhr-d{background-image:linear-gradient(90deg,color-mix(in srgb,var(--q20) 56%,transparent) 0%,color-mix(in srgb,var(--q20) 34%,transparent) 100%)}
 .bhr-chip{display:flex;width:max-content;max-width:100%;align-items:center;gap:6px;margin:12px auto 0;padding:5px 13px;border-radius:999px;background:color-mix(in srgb,var(--q20) 14%,transparent);font-size:.78rem;font-weight:500;color:color-mix(in srgb,var(--q20) 92%,transparent)}
-.bhr-chip .ic.dn{transform:none}
+.bhr-chip .ic{flex:none}
+button.bhr-chip{position:relative;border:0;font-family:inherit;cursor:pointer;border-radius:18px;text-align:center;line-height:1.3;-webkit-tap-highlight-color:transparent;transition:background .15s}
+button.bhr-chip::before{content:"";position:absolute;inset:-8px -6px}
+button.bhr-chip:active{background:color-mix(in srgb,var(--q20) 24%,transparent)}
+.bhr-chip .ic.go{opacity:.7;margin-left:-2px;transform:rotate(-90deg)}
+.how-l{list-style:none;margin:6px 0 0;padding:0;display:grid}
+.how-l li{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:13px 2px;border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
+.how-l li span{color:var(--ink-2);font-weight:600;font-size:.95rem}
+.how-l li b{font-variant-numeric:tabular-nums lining-nums;font-weight:700;font-size:1.02rem;white-space:nowrap}
+.how-l li.hw-in b{color:var(--good)}
+.how-l li.hw-out b{color:var(--bad)}
+.how-l li.hw-tot{border-bottom:0;padding-top:16px}
+.how-l li.hw-tot span{color:var(--ink);font-weight:700}
+.how-l li.hw-tot b{font-size:1.3rem}
+.how-p{margin:12px 2px 0;font-size:.98rem;line-height:1.5;color:var(--ink)}
+.how-p.sm{color:var(--ink-2);font-size:.9rem}
+.sheet-f .btn.full{width:100%;justify-content:center;padding:14px 18px}
 .bhr-st{margin:10px -2px 0}
 /* the wheel keeps its own look; it only moves into the hero and stops sticking to the top */
 html:root[data-skin] .bhr .mx-stack{position:relative;top:auto;height:236px;width:100%;max-width:none;margin:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;z-index:1}
@@ -4195,6 +4211,7 @@ function renderApp(){
   else if(S.tab==='today'||S.tab==='journal')v+=quickAdd(P);
   if(UI.expenseOpen&&UI.sheetKind==='acct')v+=acctSheet(P);
   if(UI.expenseOpen&&UI.sheetKind==='bk')v+=bkSheet();
+  if(UI.expenseOpen&&UI.sheetKind==='how')v+=howSheet(P);
   if(UI.expenseOpen&&UI.sheetKind==='ck')v+=ckSheet();
   if(UI.expenseOpen&&UI.sheetKind==='theme')v+=themeSheet();
   if(UI.expenseOpen&&UI.sheetKind==='dash')v+=dashSheet(P);
@@ -6593,10 +6610,10 @@ function mxRing(tn,f){
 }
 function mxStack(P,m){
   var used=m.limit?Math.round(m.spMo/m.limit*100):0,f=m.base?Math.max(0,Math.min(1,m.left/m.base)):0,tn=mxTone(m),pc=Math.round(f*100);
-  var sub=!m.base?'Add income to see this':m.left<=0?'All of your available money is spent':m.cash<m.left?'Limited by your cash':m.dl>0?inr(m.perDay)+' a day for '+m.dl+(m.dl===1?' day':' days'):'';
+  var sub=!m.base?'Add income to see this':m.left<=0?'All your money is spent':m.cash<m.left?'Limited by your cash':m.dl>0?inr(m.perDay)+' a day for '+m.dl+(m.dl===1?' day':' days'):'';
   var inc=mxCard(0,'inc','mx-inc','t-g','<span class="mx-lead">'+ic('dl',22)+'</span>','Income',(m.incMo?'+':'')+inr(m.incMo),m.due?'Salary due':'this month','Income this month '+inr(m.incMo)+(m.due?', salary due':'')+'. Open income details',m.due?'mx-due':'');
   var left=mxCard(1,'left','mx-left',tn,mxRing(tn,f),'Left to spend',inr(m.spend),sub,'Left to spend '+inr(m.spend)+'. '+pc+' percent of your available money remains. Open details','');
-  var sp=mxCard(2,'spent','mx-spent','t-r',mxRing('t-r',m.limit?Math.min(1,m.spMo/m.limit):0),'Total spent',inr(m.spMo),m.limit?used+'% of budget':'this month','Total spent this month '+inr(m.spMo)+'. Open spending details','');
+  var sp=mxCard(2,'spent','mx-spent','t-r',mxRing('t-r',m.limit?Math.min(1,m.spMo/m.limit):0),'Total spent',inr(m.spMo),m.limit?(used>100?inr(m.spMo-m.limit)+' over budget':used+'% of budget'):'this month','Total spent this month '+inr(m.spMo)+'. Open spending details','');
   var mid=mxMid(),dots='<div class="mx-dots" aria-hidden="true">'+[0,1,2].map(function(i){return '<i'+(i===mid?' class="on"':'')+'></i>'}).join('')+'</div>';
   return '<div class="mx-stack" id="mxStack" role="group" aria-roledescription="carousel" aria-label="Money summary. Swipe or scroll to rotate the cards">'+inc+left+sp+dots+'</div>';
 }
@@ -6642,10 +6659,41 @@ function mxInit(){
   });
 }
 function money2(n){var neg=n<0,a=Math.abs(n),i=Math.floor(a),d=Math.round((a-i)*100);if(d>=100){i++;d=0}return {neg:neg,i:nfi(i),d:(d<10?'0':'')+d}}
+/* the line under the balance, in plain words */
+function balChip(m,net,nt){
+  var a='₹'+nt.i,t;
+  if(net<-0.005)t='Spent '+a+' more than earned this month';
+  else if(net>0.005)t='Earned '+a+' more than spent this month';
+  else t=(m.incMo||m.spMo)?'Earned and spent the same this month':'Nothing added this month yet';
+  return {txt:t,lab:t};
+}
+function mfmt(n,full){var q=money2(n);return (q.neg?'−':'')+'₹'+q.i+((full||q.d!=='00')?'.'+q.d:'')}
+function howSheet(P){
+  var m=mm(P),net=round2(m.incMo-m.spMo),carry=round2(m.carry),cash=round2(m.cash);
+  var moved=round2(carry+m.incMo-m.spMo-cash),rows='';
+  function row(c,l,v){return '<li class="'+c+'"><span>'+l+'</span><b>'+v+'</b></li>'}
+  rows+=row('',"Brought from earlier months",mfmt(carry));
+  rows+=row(m.incMo?'hw-in':'','Income this month',(m.incMo?'+':'')+mfmt(m.incMo));
+  rows+=row(m.spMo?'hw-out':'','Spent this month',(m.spMo?'−':'')+mfmt(m.spMo));
+  if(moved>0.005)rows+=row('hw-out','Moved to savings','−'+mfmt(moved));
+  else if(moved<-0.005)rows+=row('hw-in','Other money in','+'+mfmt(-moved));
+  rows+=row('hw-tot','Balance',mfmt(cash,true));
+  var over=mfmt(-net),say;
+  if(net<-0.005){
+    if(cash<-0.005)say='You spent '+over+' more than you earned this month, and more than you had. Your balance is '+mfmt(-cash)+' below zero.';
+    else if(cash<=0.005)say='You spent '+over+' more than you earned this month. That used up all your money, so your balance is ₹0.';
+    else say='You spent '+over+' more than you earned this month. Your balance still covers it, with '+mfmt(cash)+' left.';
+  }else if(net>0.005)say='You earned '+mfmt(net)+' more than you spent this month.';
+  else say=(m.incMo||m.spMo)?'You earned and spent the same amount this month.':'Nothing has been added this month yet.';
+  var tip=net<-0.005?'<p class="how-p sm">Got paid and have not added it yet? Add the income and your balance updates.</p>':'';
+  var foot=net<-0.005?'<button type="button" class="btn full" data-act="openIncome">'+ic('plus',16)+'<span>Add income</span></button>':'<button type="button" class="btn full" data-act="closeExpense"><span>Got it</span></button>';
+  return shell({icon:'wallet',tone:'t-a',title:'How your balance adds up',sub:'This month, in plain numbers.',
+    body:'<ul class="how-l">'+rows+'</ul><p class="how-p">'+say+'</p>'+tip,foot:foot});
+}
 function soloOver(P){
-  var m=mm(P),bv=money2(m.cash),net=round2(m.incMo-m.spMo),nt=money2(net);
+  var m=mm(P),bv=money2(m.cash),net=round2(m.incMo-m.spMo),nt=money2(net),hw=balChip(m,net,nt);
   var hero='<section class="bhr" aria-label="Balance"><p class="bhr-l">Balance</p><b class="bhr-v" aria-label="Balance '+inrs(m.cash)+'"><span class="bhr-c">'+(bv.neg?'−':'')+'₹</span><span class="bhr-i">'+bv.i+'</span><span class="bhr-d">.'+bv.d+'</span></b>'+
-    '<span class="bhr-chip">'+ic(net<0?'dl':'ul',13).replace('class="ic"','class="ic'+(net<0?' dn':'')+'"')+(net<0?'−':'+')+'₹'+nt.i+' this month</span><div class="bhr-st">'+mxStack(P,m)+'</div></section>'+
+    '<button type="button" class="bhr-chip" data-act="howBal" aria-label="'+esc(hw.lab)+'. How your balance adds up">'+ic(net<0?'dl':'ul',13)+hw.txt+ic('chev',13).replace('class="ic"','class="ic go"')+'</button><div class="bhr-st">'+mxStack(P,m)+'</div></section>'+
     '<div class="bhr-act"><button type="button" class="bhr-btn" data-act="openIncome">'+ic('ul',17)+'Income</button>'+
     '<button type="button" class="bhr-btn ic" data-act="mPage" data-v="hist" aria-label="History" title="History">'+ic('ud',19)+'</button>'+
     '<button type="button" class="bhr-btn bhr-wd" data-act="openExpense">'+ic('dl',17)+'Expenses</button></div>';
@@ -7798,6 +7846,7 @@ var ACT={
   openAccount:function(){openSh('acct')},
   siteOut:function(){var b=document.querySelector('[data-act="siteOut"]');if(b){b.disabled=true;b.textContent='Logging out…'}try{flushLocal(true);if(SY.pt){clearTimeout(SY.pt);SY.pt=0}}catch(e){}
     (SY.mode==='cloud'&&SY.db?syncFlushWait():Promise.resolve()).then(function(){return window.__site.signOut()}).then(function(){location.reload()},function(){location.reload()})},
+  howBal:function(){openSh('how')},
   openBackup:function(){UI.bkOut=backupText();UI.bkIn='';openSh('bk')},
   openCheck:function(){UI.ck=null;openSh('ck');setTimeout(ckRun,380)},
   runCheck:function(){ckRun()},
