@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F4F1ED">
 <style>html{background:#F4F1ED}html[data-theme="dark"]{background:#0A0A0A}html[data-cp="mint"]{background:#E4EEE8}html[data-cp="mint"][data-theme="dark"]{background:#07110C}html[data-cp="emerald"]{background:#E3FAEB}html[data-cp="emerald"][data-theme="dark"]{background:#03120E}</style>
 <script>/* paint in the saved theme from the very first frame */(function(){try{var s={};try{s=JSON.parse(localStorage.getItem('mm-preview-v2'))||{}}catch(e){}var m=s.mmode||localStorage.getItem('mm-mode'),p=s.cpalV===2?s.cpal:'',d=document.documentElement,k=m==='dark'?'dark':'light',c=p==='mint'?'mint':p==='emerald'?'emerald':'ember';d.setAttribute('data-skin','mint');d.setAttribute('data-look','mint');d.setAttribute('data-cp',c);d.setAttribute('data-theme',k);d.setAttribute('data-mode',k);try{if(window.matchMedia('(max-width:719px)').matches)d.setAttribute('data-sb','hero')}catch(e){}var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute('content',c==='mint'?(k==='dark'?'#07110C':'#E4EEE8'):c==='emerald'?(k==='dark'?'#03120E':'#E3FAEB'):(k==='dark'?'#0A0A0A':'#F4F1ED'))}catch(e){}})()</script>
-<script>(function(){var B="c115c804ba";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var B="0952d2c82e";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b===B)return;var k="vx-fresh";try{if(sessionStorage.getItem(k)===j.b)return;sessionStorage.setItem(k,j.b)}catch(e){return}var u=new URL(location.href);u.searchParams.set("b",j.b);location.replace(u.toString())}).catch(function(){})}catch(e){}})()</script>
 <meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -886,6 +886,7 @@ html.kbd .sheet-b{padding-bottom:calc(24px + 48vh);scroll-padding-top:12px}
 @media (max-width:380px){.inc-top{grid-template-columns:1fr;justify-items:center}.dn-l{width:100%}}
 .boot{min-height:70vh;display:grid;align-content:center;justify-items:center;gap:28px;padding:24px 0}
 .boot .p-busy{padding:0}
+.noanim *,.noanim *::before,.noanim *::after{animation:none!important;transition:none!important}
 .boot-m{display:grid;justify-items:center;gap:10px;text-align:center;max-width:300px;color:var(--ink-2)}
 .boot-m b{color:var(--ink);font-size:1.05rem}
 .boot-m .btn{margin-top:6px}
@@ -4460,6 +4461,34 @@ function renderApp(){
   if(gsHad){var gsN=$('#gs');if(gsN){gsN.focus();try{gsN.setSelectionRange(gsPos,gsPos)}catch(x){}}}
 }
 var FX=2,LASTSIG='';
+/* the entrance fade starts every block at invisible; if the phone stalls CSS animations the page would stay blank, so show everything when that happens */
+var FXT=0,FXT2=0;
+function fxClear(){
+  var r=document.getElementById('root');if(!r)return;
+  r.classList.remove('fx','fx1','fx2');
+  var a=r.querySelectorAll('.fxi'),i;for(i=0;i<a.length;i++)a[i].classList.remove('fxi');
+}
+/* if the page clock itself stands still (the phone stalls animations), switch every animation and transition off so nothing stays half-faded */
+function animProbe(){
+  try{
+    if(document.hidden||!document.timeline)return;
+    var t0=document.timeline.currentTime;if(t0==null)return;
+    setTimeout(function(){
+      try{
+        if(document.hidden)return;
+        var h=document.documentElement,t1=document.timeline.currentTime;if(t1==null)return;
+        if(t1===t0){h.classList.add('noanim');fxClear()}
+        else if(h.classList.contains('noanim'))h.classList.remove('noanim');
+      }catch(e){}
+    },350);
+  }catch(e){}
+}
+function fxGuard(){
+  animProbe();
+  clearTimeout(FXT);clearTimeout(FXT2);
+  FXT=setTimeout(function(){try{var f=document.querySelector('#root .fxi');if(f&&parseFloat(getComputedStyle(f).opacity)<.05)fxClear()}catch(e){}},750);
+  FXT2=setTimeout(fxClear,2800);
+}
 function sigOf(){
   try{
     var o=S.profiles.map(function(P){
@@ -4489,7 +4518,8 @@ function render0(){
   mxInit();
   document.body.classList.toggle('lock',!!UI.expenseOpen);
   if(!UI.expenseOpen)document.documentElement.classList.remove('kbd');
-  if(lvl)postFx(lvl);
+  clearTimeout(FXT);clearTimeout(FXT2);
+  if(lvl){postFx(lvl);fxGuard()}
   fitTabs();edgeRows();fitTags();fitNums();
   snapTick();hideMark();clearTimeout(SHT);if(lsGet('vx-sh')!=='1')SHT=setTimeout(swipeHint,1500);
   mpgInit();
@@ -9900,7 +9930,7 @@ function boot(){
     done=true;adopt(r);syncStart();
   }).catch(function(){clearTimeout(t);local()});
 }
-document.addEventListener('visibilitychange',function(){if(!document.hidden){try{if(S&&!document.querySelector('#root .shell,#root .boot'))render()}catch(e){}return}flushLocal();if(SY.mode==='cloud'&&SY.pt){clearTimeout(SY.pt);SY.pt=0;syncFlush()}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){try{if(S&&!document.querySelector('#root .shell,#root .boot'))render();else if(document.querySelector('#root .fxi'))fxGuard()}catch(e){}return}flushLocal();if(SY.mode==='cloud'&&SY.pt){clearTimeout(SY.pt);SY.pt=0;syncFlush()}});
 window.addEventListener('pageshow',function(e){if(e.persisted){try{if(S&&!document.querySelector('#root .shell,#root .boot'))location.reload()}catch(x){}}});
 window.addEventListener('pagehide',function(){flushLocal();if(SY.mode==='cloud'&&SY.pt){clearTimeout(SY.pt);SY.pt=0;syncFlush()}});
 
